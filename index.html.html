@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CUET General Test Practice</title>
+<meta name="claude:search" content="A CUET General Test style practice app with student login, saved scores, progress charts and a teacher dashboard, using 500+ original questions: general knowledge, current affairs, English, numerical ability, quantitative reasoning, logical reasoning and general mental ability. Choose sections and test length, practice with instant feedback or take a timed mock test with negative marking.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#16203a;--mu:#667085;--ac:#2f5bea;--acb:#e8eefd;--bd:#e3e7f0;--ok:#12805c;--bad:#c9372c;--g1:#2f5bea;--g2:#7a4dff;--sh:0 1px 2px rgba(22,32,58,.05),0 8px 24px rgba(22,32,58,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1220;--card:#171d30;--tx:#eaeefb;--mu:#98a2b8;--ac:#7c9bff;--acb:#1d2750;--bd:#273050;--ok:#4ade9a;--bad:#ff8a80;--g1:#4f6df0;--g2:#8a63ff;--sh:0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0e1220;--card:#171d30;--tx:#eaeefb;--mu:#98a2b8;--ac:#7c9bff;--acb:#1d2750;--bd:#273050;--ok:#4ade9a;--bad:#ff8a80;--g1:#4f6df0;--g2:#8a63ff;--sh:0 8px 24px rgba(0,0,0,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.top0{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);box-shadow:var(--sh)}
+.top0 div{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+.top0 i{font-style:normal;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--g1),var(--g2));display:grid;place-items:center;font-size:17px}
+.top0 small{margin-left:auto;font-weight:500;color:var(--mu);font-size:.8rem}
+.w{max-width:720px;margin:0 auto;padding:18px 16px 40px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.w{animation:none}*{transition:none!important}}
+h1{font-size:1.45rem;line-height:1.25;margin:.2em 0 .3em;letter-spacing:-.2px}
+.hero{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:20px;padding:22px 18px;margin-bottom:16px;box-shadow:var(--sh)}
+.hero h1{color:#fff;margin:.3em 0 .6em}.hl{font-size:2rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills span{background:rgba(255,255,255,.18);border-radius:99px;padding:4px 12px;font-size:.8rem;font-weight:600}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin:14px 0;box-shadow:var(--sh)}
+.mu{color:var(--mu);font-size:.9rem}
+button,select{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:11px 16px;min-height:44px;transition:transform .08s,border-color .15s,background .15s,box-shadow .15s}
+button:hover:not(:disabled){border-color:var(--ac)}button:active:not(:disabled){transform:scale(.98)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button.p{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border:0;font-weight:600;box-shadow:0 6px 16px rgba(79,109,240,.35)}
+.opt{display:block;width:100%;text-align:left;margin:10px 0;padding:14px 16px;border-radius:14px;line-height:1.4}
+.opt.sel{border-color:var(--ac);background:var(--acb);box-shadow:inset 0 0 0 1px var(--ac)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card));box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card));box-shadow:inset 0 0 0 1px var(--bad)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.top b#tm{background:var(--acb);color:var(--ac);padding:6px 12px;border-radius:99px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{padding:7px 14px;min-height:38px;font-size:.9rem;border-radius:99px}
+.chips .on{background:var(--acb);border-color:var(--ac);color:var(--ac);font-weight:600}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;max-height:132px;overflow:auto}
+.nav button{width:38px;height:38px;min-height:0;padding:0;font-size:.85rem;border-radius:10px}
+.nav .done{background:var(--acb);border-color:var(--ac);color:var(--ac)}
+.nav .cur{background:var(--ac);color:#fff;border-color:var(--ac)}
+.row{display:flex;gap:8px;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+.tag{display:inline-block;background:var(--acb);color:var(--ac);border-radius:99px;padding:3px 12px;font-size:.78rem;font-weight:700;letter-spacing:.2px}
+.big{font-size:2.6rem;font-weight:800;line-height:1.1;background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ex{margin-top:10px;padding:10px 12px;border-left:4px solid var(--ac);background:var(--acb);border-radius:8px;font-size:.9rem}
+.bar{height:8px;background:var(--bd);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--g1),var(--g2));transition:width .4s}
+input,textarea{font:inherit;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin:4px 0 12px}
+textarea{min-height:90px;font-size:.8rem}label{font-size:.85rem;font-weight:600;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stats div{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 4px;text-align:center;box-shadow:var(--sh)}
+.stats b{display:block;font-size:1.3rem;color:var(--ac)}.stats span{font-size:.72rem;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
+.up{color:var(--ok)}.dn{color:var(--bad)}.er{color:var(--bad);min-height:1.2em;margin:4px 0}
+.tb{width:100%;border-collapse:collapse;font-size:.9rem}.tb th{font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;color:var(--mu);text-align:left;padding:8px 4px;border-bottom:2px solid var(--bd)}
+.tb td{padding:10px 4px;border-bottom:1px solid var(--bd)}.tb tr:last-child td{border-bottom:0}.tb button{padding:6px 10px;min-height:0}
+.ro{padding:10px 14px;border:1px solid var(--bd);border-radius:12px;margin:8px 0}.ro.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}.ro.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+button:disabled{opacity:.45;cursor:not-allowed}
+body{background:radial-gradient(1200px 500px at 50% -200px,color-mix(in srgb,var(--g2) 14%,transparent),transparent),var(--bg)}
+.w{max-width:760px}
+.top0 small{background:var(--acb);color:var(--ac);padding:3px 12px;border-radius:99px;font-weight:600}
+.hero2{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:20px;padding:20px;margin:14px 0;box-shadow:var(--sh)}
+.hero2 b{display:block;font-size:1.25rem;margin:2px 0}.hero2 span,.hero2 .mu2{font-size:.85rem;opacity:.9}
+.hero2 button{background:#fff;color:#2a3bb5;border:0;font-weight:700;padding:12px 22px;border-radius:14px}
+.nav .flag{box-shadow:inset 0 -3px 0 #f5a524}
+.rw{display:flex;align-items:center;gap:18px;margin-bottom:8px}.rw svg{flex:none}
+.sb{display:flex;justify-content:space-between;font-size:.85rem;margin:10px 0 3px}.sb span{color:var(--mu)}
+.card{transition:box-shadow .2s}
+.opt{font-size:1rem}
+@media (max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}.hero2{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header class="top0"><div><i>🎓</i>CUET Practice<small>General Test</small></div></header>
+<div class="w" id="app"></div>
+<script>
+/* ---------- question bank ---------- */
+const GK="General Knowledge",CA="Current Affairs",EN="English",LR="Logical & Analytical Reasoning",NA="Numerical Ability",QR="Quantitative Reasoning",GM="General Mental Ability";
+const mkS=(s,q,c,w,e)=>({s,q,c:String(c),w:w.map(String),e:e||''});
+const B={};B[GK]=`Capital of Australia?|Canberra|Sydney|Melbourne|Perth
+Which is the largest planet in the solar system?|Jupiter|Saturn|Neptune|Earth
+Which gas forms most of Earth's atmosphere?|Nitrogen|Oxygen|Carbon dioxide|Argon
+Who chaired the Drafting Committee of the Constituent Assembly?|B. R. Ambedkar|Jawaharlal Nehru|Rajendra Prasad|Sardar Patel
+The Battle of Plassey was fought in|1757|1764|1857|1707
+Who founded the Maurya Empire?|Chandragupta Maurya|Ashoka|Bindusara|Harsha
+Which is India's national animal?|Tiger|Lion|Elephant|Leopard
+Currency of Japan?|Yen|Won|Yuan|Ringgit
+SI unit of force?|Newton|Joule|Pascal|Watt
+Chemical symbol of gold?|Au|Ag|Gd|Go
+Powerhouse of the cell?|Mitochondria|Nucleus|Ribosome|Golgi body
+Which vitamin is made by the skin in sunlight?|Vitamin D|Vitamin A|Vitamin C|Vitamin K
+Approximate speed of light in vacuum?|3 × 10⁸ m/s|3 × 10⁶ m/s|3 × 10⁵ m/s|3 × 10¹⁰ m/s
+Who formulated the laws of motion?|Isaac Newton|Galileo|Albert Einstein|Johannes Kepler
+Minimum age to be a member of the Lok Sabha?|25 years|21 years|30 years|35 years
+Minimum age to be elected President of India?|35 years|30 years|25 years|40 years
+Maximum strength of the Rajya Sabha?|250|545|552|300
+Normal tenure of the Lok Sabha?|5 years|4 years|6 years|7 years
+The Dandi March took place in|1930|1920|1942|1919
+The Quit India Movement began in|1942|1930|1919|1946
+Who was the first President of India?|Rajendra Prasad|S. Radhakrishnan|Zakir Husain|B. R. Ambedkar
+Highest peak entirely in India?|Kangchenjunga|Mount Everest|K2|Nanda Devi
+Largest Indian state by area?|Rajasthan|Madhya Pradesh|Maharashtra|Uttar Pradesh
+Largest ocean?|Pacific|Atlantic|Indian|Arctic
+The Tropic of Cancer passes through which state?|Madhya Pradesh|Kerala|Punjab|Tamil Nadu
+Capital of Kerala?|Thiruvananthapuram|Kochi|Kozhikode|Thrissur
+Who wrote the Arthashastra?|Kautilya|Kalidasa|Banabhatta|Vishakhadatta
+Who wrote Gitanjali?|Rabindranath Tagore|Premchand|Bankim Chandra|Sarojini Naidu
+Nobel Prize in Physics 1930 was won by|C. V. Raman|J. C. Bose|S. Chandrasekhar|M. N. Saha
+Headquarters of ISRO?|Bengaluru|Hyderabad|Thiruvananthapuram|Sriharikota
+Which organisation is headquartered in Geneva?|World Health Organization|IMF|World Bank|NATO
+The Reserve Bank of India was established in|1935|1947|1949|1950
+Largest hot desert in the world?|Sahara|Gobi|Thar|Kalahari
+Smallest country in the world by area?|Vatican City|Monaco|Malta|San Marino
+Which gas do plants release during photosynthesis?|Oxygen|Carbon dioxide|Nitrogen|Hydrogen
+Chemical formula of common salt?|NaCl|KCl|CaCO₃|NaOH
+pH value of a neutral solution at 25°C?|7|0|14|1
+Number of bones in an adult human body?|206|201|212|300
+Which blood group is the universal donor?|O negative|AB positive|A positive|B negative
+Which organ filters waste from blood?|Kidney|Liver|Lung|Pancreas
+Value of acceleration due to gravity on Earth (approx.)?|9.8 m/s²|8.9 m/s²|10.8 m/s²|6.7 m/s²
+Which metal is liquid at room temperature?|Mercury|Sodium|Lead|Zinc
+Study of birds is called|Ornithology|Entomology|Herpetology|Ichthyology
+A light year is a unit of|Distance|Time|Speed|Brightness
+Who is credited with inventing the telephone?|Alexander Graham Bell|Thomas Edison|Guglielmo Marconi|Nikola Tesla
+Who invented the World Wide Web?|Tim Berners-Lee|Bill Gates|Steve Jobs|Vint Cerf
+CPU stands for|Central Processing Unit|Central Program Unit|Control Processing Unit|Computer Personal Unit
+One byte equals how many bits?|8|4|16|10
+UPI stands for|Unified Payments Interface|Universal Payment Interface|United Payments Index|Unified Peer Interface
+Which Fundamental Right is the right to constitutional remedies?|Article 32|Article 19|Article 21|Article 14
+The Preamble of the Indian Constitution begins with|We, the People of India|In the name of God|Justice, Liberty|The Union of India
+Who gave the slogan "Jai Jawan Jai Kisan"?|Lal Bahadur Shastri|Jawaharlal Nehru|Indira Gandhi|Sardar Patel
+Which river is called the Sorrow of Bihar?|Kosi|Ganga|Gandak|Son
+Which Article abolishes untouchability?|Article 17|Article 14|Article 15|Article 21
+Where is UNESCO headquartered?|Paris|Geneva|New York|Vienna
+Which planet has the shortest orbit around the Sun?|Mercury|Venus|Mars|Earth
+Who wrote The Discovery of India?|Jawaharlal Nehru|M. K. Gandhi|B. R. Ambedkar|S. Radhakrishnan`.split("\n");
+B[CA]=`The G20 Summit of 2023 was hosted by|India|Indonesia|Italy|Brazil
+Which country landed a spacecraft near the Moon's south polar region in August 2023?|India|USA|China|Japan
+The 2024 Summer Olympics were held in|Paris|Los Angeles|Tokyo|London
+GST was rolled out in India in|2017|2016|2018|2015
+The Digital India programme was launched in|2015|2014|2016|2017
+Which mission put India's Chandrayaan-3 lander on the Moon?|Vikram|Pragyan|Aditya|Mangal
+NITI Aayog replaced which body?|Planning Commission|Finance Commission|Election Commission|Law Commission
+Aditya-L1 is India's mission to study the|Sun|Moon|Mars|Venus
+The 2022 FIFA World Cup was held in|Qatar|Russia|Brazil|Germany
+The new Parliament building in New Delhi was inaugurated in|2023|2021|2019|2025`.split("\n");
+B[EN]=`Synonym of "Abundant"|Plentiful|Scarce|Rare|Meagre
+Antonym of "Ancient"|Modern|Old|Archaic|Antique
+Synonym of "Benevolent"|Kind|Cruel|Selfish|Hostile
+Antonym of "Expand"|Contract|Grow|Extend|Enlarge
+Choose the correct spelling|Accommodation|Accomodation|Acommodation|Acomodation
+She ___ to school every day.|goes|go|gone|going
+One who speaks many languages is a|Polyglot|Orator|Interpreter|Bilingual
+"Break the ice" means|Start a conversation|Break something|Feel cold|End a friendship
+"A piece of cake" means|Something very easy|A dessert|A hard task|A small gift
+Plural of "child"|Children|Childs|Childes|Childrens
+Passive form of "The cat chased the mouse."|The mouse was chased by the cat|The mouse chased the cat|The mouse is chased by the cat|The cat was chased by the mouse
+Neither of the boys ___ present.|was|were|are|have been
+He waited for ___ hour.|an|a|the|no article
+He is good ___ mathematics.|at|in|on|for
+Synonym of "Rapid"|Swift|Slow|Late|Weak
+Antonym of "Brave"|Cowardly|Bold|Fearless|Daring
+Synonym of "Huge"|Enormous|Tiny|Narrow|Short
+Choose the correct spelling|Necessary|Neccessary|Necesary|Nessecary
+The opposite of "Victory" is|Defeat|Triumph|Success|Win
+"Once in a blue moon" means|Very rarely|Every night|Very often|At midnight
+A person who writes poems is a|Poet|Novelist|Editor|Critic
+Fill in the blank: I have lived here ___ 2015.|since|for|from|by
+Past tense of "choose"|Chose|Choosed|Chosen|Choosing
+Synonym of "Reluctant"|Unwilling|Eager|Ready|Happy
+Antonym of "Transparent"|Opaque|Clear|Visible|Thin
+Fill in the blank: The sun ___ in the east.|rises|rise|rising|rose`.split("\n");
+B[LR]=`All cats are animals and all animals are mortal. Which follows?|All cats are mortal|All mortals are cats|No cat is mortal|Some animals are not mortal
+A's mother is B's sister. B is A's|Maternal aunt|Mother|Sister|Cousin
+Pointing to a girl, Ravi says, "She is the daughter of my father's only son." The girl is Ravi's|Daughter|Sister|Niece|Cousin
+Mohan is taller than Sohan and Sohan is taller than Rohan. Who is the shortest?|Rohan|Sohan|Mohan|Cannot be determined
+Odd one out: Cricket, Football, Chess, Hockey|Chess|Cricket|Football|Hockey
+Odd one out: Triangle, Square, Circle, Cube|Cube|Triangle|Square|Circle
+If PEN is coded QFO, CAT is coded|DBU|DAU|CBU|DBT
+Doctor : Hospital :: Teacher : ?|School|Book|Student|Chalk
+Bird : Nest :: Bee : ?|Hive|Honey|Wax|Flower
+The angle between the clock hands at 3:00 is|90°|60°|120°|180°
+Odd one out: Rose, Lily, Lotus, Mango|Mango|Rose|Lily|Lotus
+Odd one out: 8, 27, 64, 100|100|8|27|64
+Pen : Write :: Knife : ?|Cut|Sharp|Steel|Kitchen
+Hand : Glove :: Foot : ?|Sock|Shoe lace|Toe|Heel
+Odd one out: Mercury, Venus, Moon, Mars|Moon|Mercury|Venus|Mars
+If the 5th of a month is a Monday, the 20th is a|Tuesday|Monday|Wednesday|Sunday
+Statement: All pens are books. Some books are tables. Conclusion: Some pens are tables.|Does not follow|Follows|Cannot say|Is definitely false
+Odd one out: Delhi, Mumbai, Kolkata, Nile|Nile|Delhi|Mumbai|Kolkata
+Eye : See :: Ear : ?|Hear|Sound|Listen|Lobe
+Find the odd one: 3, 5, 7, 9, 11 (prime numbers)|9|3|5|11`.split("\n");
+const ALL=[];
+for(const s in B)B[s].forEach(l=>{const p=l.split("|");ALL.push(mkS(s,p[0],p[1],p.slice(2)))});
+/* ---------- generated questions ---------- */
+let seed=20261216;const R=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pk=a=>a[Math.floor(R()*a.length)];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function nd(a,u){const s=new Set();let t=0;while(s.size<3&&t++<60){const v=a+pk([-3,-2,-1,1,2,3])*u;if(v!==a&&v>0)s.add(v)}let k=4;while(s.size<3)s.add(a+u*k++);return[...s]}
+const n=(s,q,a,u,e,f=x=>x)=>mkS(s,q,f(a),nd(a,u).map(f),e);
+const gcd=(a,b)=>b?gcd(b,a%b):a,L26='ABCDEFGHIJKLMNOPQRSTUVWXYZ',DY=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const enc=(s,k)=>[...s].map(c=>L26[(L26.indexOf(c)+k)%26]).join('');
+const gens=[
+()=>{const p=pk([5,10,15,20,25,30,40,50,60,75]),N=20*ri(5,60),a=p*N/100;return n(NA,`What is ${p}% of ${N}?`,a,Math.max(1,Math.round(a/10)),`${N} × ${p}/100 = ${a}`)},
+()=>{const P=1000*ri(2,20),r=ri(4,12),t=ri(2,5),a=P*r*t/100;return n(NA,`Find the simple interest on ₹${P} at ${r}% per annum for ${t} years.`,a,P*r/100,`SI = PRT/100 = ${a}`,x=>'₹'+x)},
+()=>{const m=ri(10,40),o=[ri(-6,6),ri(-6,6),ri(-6,6),ri(-6,6)];o.push(-o.reduce((x,y)=>x+y));return n(NA,`Find the average of ${o.map(x=>m+x).join(', ')}.`,m,2,`Sum ÷ 5 = ${m}`)},
+()=>{const a=ri(2,7),b=ri(a+1,9),k=ri(3,12);return n(NA,`Two numbers are in the ratio ${a}:${b} and their sum is ${(a+b)*k}. Find the larger number.`,b*k,k,`One part = ${k}, so larger = ${b} × ${k}`)},
+()=>{const s=ri(4,16)*5,t=ri(2,9);return ri(0,1)?n(NA,`A car moves at ${s} km/h for ${t} hours. How far does it travel?`,s*t,s,'Distance = speed × time',x=>x+' km'):n(NA,`A car covers ${s*t} km at ${s} km/h. How long does it take?`,t,1,'Time = distance ÷ speed',x=>x+' h')},
+()=>{const c=100*ri(2,30),p=pk([10,20,25,40,50]);return n(NA,`An article bought for ₹${c} is sold for ₹${c*(100+p)/100}. Find the profit percent.`,p,5,`Profit ₹${c*p/100} on cost ₹${c} = ${p}%`,x=>x+'%')},
+()=>{const m=100*ri(2,40),d=pk([5,10,15,20,25]),a=m*(100-d)/100;return n(NA,`A shirt marked at ₹${m} is sold at ${d}% discount. Find the selling price.`,a,m/20,`${m} − ${d}% of ${m} = ${a}`,x=>'₹'+x)},
+()=>{const g=ri(2,9),x=pk([2,3,4,5,7]),y=pk([3,5,7,8,9].filter(v=>v!==x)),A=g*x,Bn=g*y,h=gcd(A,Bn),l=A*Bn/h;return ri(0,1)?n(QR,`Find the HCF of ${A} and ${Bn}.`,h,1,`HCF = ${h}`):n(QR,`Find the LCM of ${A} and ${Bn}.`,l,h,`LCM = (${A} × ${Bn}) ÷ HCF = ${l}`)},
+()=>{const k=ri(11,35),t=ri(0,2);return t===0?n(QR,`What is ${k}²?`,k*k,k,`${k} × ${k}`):t===1?n(QR,`What is the square root of ${k*k}?`,k,1,`${k}² = ${k*k}`):n(QR,`What is the cube of ${k%10+2}?`,(k%10+2)**3,k,'')},
+()=>{const x=ri(2,15),a=ri(2,9),b=ri(1,20);return n(QR,`If ${a}x + ${b} = ${a*x+b}, find x.`,x,1,`${a}x = ${a*x}, so x = ${x}`)},
+()=>{const [x,y,z]=pk([[12,6,4],[10,15,6],[20,30,12],[6,3,2],[12,24,8],[18,9,6],[24,8,6],[20,5,4],[30,15,10],[40,60,24]]),k=ri(1,3);return n(QR,`A can finish a job in ${x*k} days and B in ${y*k} days. Working together, how many days will they take?`,z*k,1,`1/${x*k} + 1/${y*k} = 1/${z*k}`,v=>v+' days')},
+()=>{const t=ri(0,3);let s,a,e;if(t===0){const f=ri(2,30),d=ri(3,12);s=[0,1,2,3].map(i=>f+d*i);a=f+4*d;e=`Common difference ${d}`}else if(t===1){const f=ri(1,5),r=ri(2,4);s=[0,1,2,3].map(i=>f*r**i);a=f*r**4;e=`Multiplied by ${r} each time`}else if(t===2){const f=ri(2,9);s=[0,1,2,3].map(i=>(f+i)**2);a=(f+4)**2;e='Squares of consecutive numbers'}else{const f=ri(1,8);s=[0,1,2,3].map(i=>(f+i)*(f+i+1));a=(f+4)*(f+5);e='Pattern n(n+1)'}return n(LR,`Find the next number: ${s.join(', ')}, ?`,a,ri(1,4)*2,e)},
+()=>{const t=ri(0,2);if(t===0){const p=ri(0,12),k=ri(2,9),c=L26[p+k];return mkS(LR,`Which letter comes ${k} places after ${L26[p]} in the alphabet?`,c,[L26[p+k+1],L26[p+k-1],L26[p+k+2]],`${L26[p]} is letter ${p+1}`)}if(t===1){const p=ri(1,26);return n(LR,`What is the position of the letter ${L26[p-1]} in the English alphabet?`,p,1,'')}const w=pk(['PEN','CAT','BOOK','LAMP','DOOR','FISH','TREE','MILK','SHIP','BAG']),k=ri(1,3);return mkS(LR,`If each letter is shifted ${k} place${k>1?'s':''} forward, how is ${w} coded?`,enc(w,k),[enc(w,k+1),enc(w,k+2),enc(w,26-k)],`Move each letter ${k} forward`)},
+()=>{if(ri(0,1)){const k=ri(1,6);return n(LR,`A man walks ${3*k} km east and then ${4*k} km north. How far is he from the starting point?`,5*k,k,`3-4-5 triple scaled by ${k}`,x=>x+' km')}const a=ri(2,9),b=ri(2,9);return mkS(LR,`A man walks ${a} km north, ${b} km east and then ${a} km south. Where is he from the start?`,`${b} km east`,[`${b} km west`,`${a} km north`,`${a+b} km east`],'North and south cancel out')},
+()=>{const s=ri(0,6),k=ri(8,60),a=DY[(s+k)%7];return mkS(GM,`If today is ${DY[s]}, what day will it be after ${k} days?`,a,DY.filter(d=>d!==a).sort(()=>R()-.5).slice(0,3),`${k} mod 7 = ${k%7}`)},
+()=>{const x=ri(8,30),d=ri(3,15);return n(GM,`A is ${d} years older than B. The sum of their ages is ${2*x+d}. Find A's age.`,x+d,1,`2B + ${d} = ${2*x+d}, so B = ${x}`,v=>v+' years')},
+()=>{const k=ri(5,40);return ri(0,1)?n(QR,`Find the sum of the first ${k} natural numbers.`,k*(k+1)/2,k,'n(n+1)/2'):n(QR,`Find the sum of the first ${k} odd numbers.`,k*k,k,'Sum of first n odd numbers = n²')},
+()=>{const t=ri(0,3);if(t===0){const l=ri(5,30),b=ri(3,l);return n(QR,`Find the area of a rectangle ${l} cm long and ${b} cm wide.`,l*b,l,'Area = l × b',x=>x+' cm²')}if(t===1){const s=ri(4,40);return n(QR,`Find the perimeter of a square of side ${s} cm.`,4*s,4,'Perimeter = 4 × side',x=>x+' cm')}if(t===2){const r=7*ri(1,5);return n(QR,`Find the area of a circle of radius ${r} cm (take π = 22/7).`,22*r*r/7,r,'Area = πr²',x=>x+' cm²')}const s=ri(2,12);return n(QR,`Find the volume of a cube of side ${s} cm.`,s**3,s,'Volume = side³',x=>x+' cm³')},
+()=>{const x=100*ri(2,20),p=pk([10,20,25,50]);return n(QR,`A price rises from ₹${x} to ₹${x*(100+p)/100}. Find the percentage increase.`,p,5,`Increase ₹${x*p/100} on ₹${x}`,v=>v+'%')},
+()=>{const k=ri(1,12);return n(QR,`Convert ${18*k} km/h to m/s.`,5*k,1,'Multiply by 5/18',v=>v+' m/s')}
+];
+const seen=new Set(ALL.map(q=>q.q));
+gens.forEach(g=>{let c=0,t=0;while(c<32&&t++<400){const q=g();if(seen.has(q.q))continue;seen.add(q.q);ALL.push(q);c++}});
+const GK2=`The Indian National Congress was founded in|1885|1857|1905|1919
+Who is known as the Iron Man of India?|Sardar Vallabhbhai Patel|Jawaharlal Nehru|Subhas Chandra Bose|Lal Bahadur Shastri
+The Jallianwala Bagh massacre took place in|1919|1905|1930|1942
+Who gave the slogan "Delhi Chalo"?|Subhas Chandra Bose|Mahatma Gandhi|Bhagat Singh|Lala Lajpat Rai
+The first Battle of Panipat was fought in|1526|1556|1761|1192
+Who founded the Sikh Empire?|Maharaja Ranjit Singh|Guru Nanak|Guru Gobind Singh|Banda Bahadur
+Who was the last Mughal emperor?|Bahadur Shah Zafar|Aurangzeb|Shah Jahan|Akbar II
+The Indus Valley site of Mohenjo-daro is in present-day|Pakistan|India|Afghanistan|Iran
+The Gupta period is often called the|Golden Age of India|Dark Age|Age of Reason|Iron Age
+Who wrote the Ramcharitmanas?|Tulsidas|Valmiki|Kabir|Surdas
+The Revolt of 1857 began at|Meerut|Delhi|Kanpur|Lucknow
+Who was the first Governor-General of independent India?|Lord Mountbatten|C. Rajagopalachari|Lord Curzon|Lord Wavell
+The Non-Cooperation Movement was launched in|1920|1930|1942|1905
+Who founded the Arya Samaj?|Swami Dayananda Saraswati|Raja Ram Mohan Roy|Swami Vivekananda|Ishwar Chandra Vidyasagar
+Who founded the Brahmo Samaj?|Raja Ram Mohan Roy|Dayananda Saraswati|Annie Besant|Keshab Chandra Sen
+The Cabinet Mission came to India in|1946|1942|1935|1950
+Who is called the Father of the Indian Constitution?|B. R. Ambedkar|Jawaharlal Nehru|Rajendra Prasad|K. M. Munshi
+The Constitution of India came into force on|26 January 1950|15 August 1947|26 November 1949|2 October 1950
+Which Article guarantees equality before law?|Article 14|Article 19|Article 21|Article 32
+Which Article guarantees the right to life and personal liberty?|Article 21|Article 14|Article 19|Article 25
+The Directive Principles of State Policy were borrowed from the Constitution of|Ireland|USA|Canada|Australia
+Who appoints the Governor of a State?|The President|The Chief Minister|The Prime Minister|The Chief Justice
+The Rajya Sabha is presided over by|The Vice-President|The Prime Minister|The Speaker|The President
+Who presides over the Lok Sabha?|The Speaker|The Vice-President|The Prime Minister|The President
+The 73rd Amendment relates to|Panchayati Raj|Municipalities|Anti-defection|GST
+The voting age in India is|18 years|21 years|25 years|16 years
+Who is the supreme commander of the Indian armed forces?|The President|The Prime Minister|The Defence Minister|The Chief Justice
+The Election Commission of India is a|Constitutional body|Statutory body|Advisory body|Private body
+How many Schedules does the Indian Constitution have at present?|12|8|10|14
+Which writ means "to have the body"?|Habeas Corpus|Mandamus|Certiorari|Quo Warranto
+The Fundamental Duties were added by the|42nd Amendment|44th Amendment|1st Amendment|73rd Amendment
+The Vice-President of India is elected by|Members of both Houses of Parliament|Only the Lok Sabha|Only the Rajya Sabha|State Legislatures
+The Deccan Plateau lies in|Southern India|Northern India|Eastern India|Western Himalayas
+The largest freshwater lake in India is|Wular Lake|Chilika Lake|Dal Lake|Sambhar Lake
+Chilika Lake is in|Odisha|Kerala|Andhra Pradesh|Tamil Nadu
+The Western Ghats are also called|Sahyadri|Nilgiri|Aravalli|Vindhya
+Which state has the longest coastline in India?|Gujarat|Tamil Nadu|Andhra Pradesh|Kerala
+The Thar Desert is mainly in|Rajasthan|Gujarat|Punjab|Haryana
+Which river is called Dakshin Ganga?|Godavari|Krishna|Kaveri|Narmada
+The Sundarbans are famous for|Mangrove forests|Coral reefs|Alpine meadows|Salt lakes
+The smallest Indian state by area is|Goa|Sikkim|Tripura|Kerala
+The Palk Strait separates India from|Sri Lanka|Maldives|Myanmar|Indonesia
+The capital of Canada is|Ottawa|Toronto|Vancouver|Montreal
+The capital of Brazil is|Brasilia|Rio de Janeiro|Sao Paulo|Salvador
+The capital of Egypt is|Cairo|Alexandria|Giza|Luxor
+Mount Kilimanjaro is in|Tanzania|Kenya|Uganda|Ethiopia
+The Great Barrier Reef lies off the coast of|Australia|Brazil|Indonesia|Philippines
+The Panama Canal connects the Atlantic Ocean and the|Pacific Ocean|Indian Ocean|Arctic Ocean|Southern Ocean
+The River Thames flows through|London|Paris|Rome|Berlin
+The largest country in the world by area is|Russia|Canada|China|USA
+The Suez Canal connects the Mediterranean Sea and the|Red Sea|Black Sea|Arabian Sea|Caspian Sea
+The chemical symbol of sodium is|Na|So|Sd|S
+The gas used in fire extinguishers is|Carbon dioxide|Oxygen|Hydrogen|Nitrogen
+The SI unit of electric current is|Ampere|Volt|Ohm|Watt
+Which planet is known as the Red Planet?|Mars|Venus|Jupiter|Mercury
+Deficiency of Vitamin C causes|Scurvy|Rickets|Night blindness|Beriberi
+Deficiency of Vitamin D causes|Rickets|Scurvy|Anaemia|Goitre
+Which plant tissue carries water upward?|Xylem|Phloem|Stomata|Cambium
+Which blood cells fight infection?|White blood cells|Red blood cells|Platelets|Plasma
+The SI unit of energy is|Joule|Newton|Pascal|Watt
+The speed of sound in air is approximately|343 m/s|34 m/s|3,430 m/s|300 km/s
+Which gas is essential for combustion?|Oxygen|Nitrogen|Carbon dioxide|Helium
+The chemical formula of baking soda is|NaHCO₃|Na₂CO₃|NaOH|NaCl
+The theory of relativity was proposed by|Albert Einstein|Isaac Newton|Niels Bohr|Max Planck
+How many chambers does the human heart have?|4|2|3|5
+Photosynthesis mainly occurs in the|Chloroplasts|Mitochondria|Nucleus|Vacuole
+The lightest element is|Hydrogen|Helium|Lithium|Oxygen
+The pH of acids is|Less than 7|Equal to 7|More than 7|Exactly 14
+Who discovered penicillin?|Alexander Fleming|Louis Pasteur|Robert Koch|Edward Jenner
+The study of fungi is called|Mycology|Virology|Botany|Zoology
+Which organ produces insulin?|Pancreas|Liver|Kidney|Stomach
+The largest organ of the human body is the|Skin|Liver|Heart|Lungs
+Sound cannot travel through|A vacuum|Water|Steel|Air
+The World Bank is headquartered in|Washington D.C.|Geneva|New York|London
+The International Monetary Fund is headquartered in|Washington D.C.|Paris|Geneva|Vienna
+The Reserve Bank of India is headquartered in|Mumbai|New Delhi|Kolkata|Chennai
+GDP stands for|Gross Domestic Product|General Domestic Product|Gross Development Plan|Government Domestic Price
+The currency of the United Kingdom is|Pound sterling|Euro|Dollar|Franc
+The United Nations is headquartered in|New York|Geneva|Paris|London
+How many permanent members does the UN Security Council have?|5|10|7|15
+The Nobel Peace Prize is awarded in|Oslo|Stockholm|Geneva|Paris
+SAARC has its secretariat in|Kathmandu|Dhaka|New Delhi|Colombo
+ASEAN has its secretariat in|Jakarta|Bangkok|Singapore|Manila
+The Olympic Games are held every|4 years|2 years|3 years|5 years
+How many rings are there in the Olympic symbol?|5|4|6|7
+Which country hosted the first modern Olympics in 1896?|Greece|France|USA|England
+The Bharat Ratna is India's highest|Civilian honour|Military honour|Sports honour|Literary honour
+India's highest gallantry award is the|Param Vir Chakra|Ashoka Chakra|Vir Chakra|Maha Vir Chakra
+The Arjuna Award is given for achievement in|Sports|Literature|Science|Cinema
+Who wrote Malgudi Days?|R. K. Narayan|Ruskin Bond|Mulk Raj Anand|Khushwant Singh
+Who wrote The God of Small Things?|Arundhati Roy|Kiran Desai|Jhumpa Lahiri|Anita Desai
+Pride and Prejudice was written by|Jane Austen|Charlotte Bronte|Emily Bronte|George Eliot
+Who wrote Hamlet?|William Shakespeare|Charles Dickens|John Milton|Thomas Hardy
+Vande Mataram was written by|Bankim Chandra Chatterjee|Rabindranath Tagore|Muhammad Iqbal|Subramania Bharati
+India's national anthem was composed by|Rabindranath Tagore|Bankim Chandra Chatterjee|Muhammad Iqbal|Sarojini Naidu
+The National Emblem of India is adapted from the|Lion Capital of Ashoka at Sarnath|Konark Wheel|Sanchi Stupa|Ajanta Caves
+How many spokes does the Ashoka Chakra on the national flag have?|24|16|12|32
+The national flower of India is the|Lotus|Rose|Marigold|Jasmine
+The national bird of India is the|Peacock|Parrot|Sparrow|Eagle
+The national fruit of India is the|Mango|Banana|Apple|Jackfruit
+Which festival is the harvest festival of Kerala?|Onam|Pongal|Baisakhi|Bihu
+Who wrote Chemmeen?|Thakazhi Sivasankara Pillai|Vaikom Muhammad Basheer|M. T. Vasudevan Nair|O. V. Vijayan
+The Silent Valley National Park is in|Kerala|Karnataka|Tamil Nadu|Assam
+Which city is known as the Pink City?|Jaipur|Jodhpur|Udaipur|Agra
+Which city is known as the City of Joy?|Kolkata|Mumbai|Chennai|Delhi
+Which state is called the Land of Five Rivers?|Punjab|Haryana|Gujarat|Bihar
+The Taj Mahal is located in|Agra|Delhi|Jaipur|Lucknow
+The Sun Temple at Konark is in|Odisha|Tamil Nadu|Karnataka|Gujarat
+The Statue of Unity honours|Sardar Vallabhbhai Patel|Mahatma Gandhi|Jawaharlal Nehru|Subhas Chandra Bose
+Who was the first woman Prime Minister of India?|Indira Gandhi|Sarojini Naidu|Pratibha Patil|Sushma Swaraj
+Who was the first woman President of India?|Pratibha Patil|Indira Gandhi|Sarojini Naidu|Sucheta Kripalani
+Who won India's first individual Olympic gold medal?|Abhinav Bindra|Neeraj Chopra|Milkha Singh|Leander Paes
+The Ranji Trophy is associated with|Cricket|Hockey|Football|Badminton
+The term "checkmate" is used in|Chess|Carrom|Ludo|Cricket
+The Wimbledon championship is associated with|Tennis|Golf|Cricket|Football`.split("\n");
+GK2.forEach(l=>{const p=l.split("|");if(!seen.has(p[0])){seen.add(p[0]);ALL.push(mkS(GK,p[0],p[1],p.slice(2)))}});
+/* ---- more GK and Current Affairs (appended; earlier question ids unchanged) ---- */
+const HAND=ALL.length;
+const pk3=(P,a)=>sh([...new Set(P)].filter(x=>x!==a)).slice(0,3);
+const T=(s,L,P)=>{const A=P||L.map(l=>l.split('|')[1]);L.forEach(l=>{const[q,a]=l.split('|');if(seen.has(q))return;seen.add(q);ALL.push(mkS(s,q,a,pk3(A,a)))})};
+const Y=(s,L)=>L.forEach(l=>{const[q,a]=l.split('|'),y=+a;if(seen.has(q))return;seen.add(q);ALL.push(mkS(s,q,y,sh([y-1,y+1,y-2,y+2,y-3,y+3]).slice(0,3)))});
+const KV=(s,str,f,P)=>T(s,str.split(',').map(x=>{const[a,b]=x.split(':');return f(a,b)+'|'+b}),P);
+KV(GK,"Japan:Tokyo,Australia:Canberra,Canada:Ottawa,Brazil:Brasilia,Egypt:Cairo,Kenya:Nairobi,Nigeria:Abuja,Turkey:Ankara,Iran:Tehran,Iraq:Baghdad,Saudi Arabia:Riyadh,the United Arab Emirates:Abu Dhabi,Thailand:Bangkok,Vietnam:Hanoi,Malaysia:Kuala Lumpur,the Philippines:Manila,Pakistan:Islamabad,Bangladesh:Dhaka,Nepal:Kathmandu,Bhutan:Thimphu,Afghanistan:Kabul,Myanmar:Naypyidaw,China:Beijing,South Korea:Seoul,Russia:Moscow,Germany:Berlin,France:Paris,Italy:Rome,Spain:Madrid,Portugal:Lisbon,Greece:Athens,Switzerland:Bern,Sweden:Stockholm,Norway:Oslo,Finland:Helsinki,Poland:Warsaw,Argentina:Buenos Aires,Chile:Santiago,Peru:Lima,Cuba:Havana,Mexico:Mexico City,Ethiopia:Addis Ababa,Ghana:Accra,Morocco:Rabat,New Zealand:Wellington,Austria:Vienna,Ireland:Dublin,the Netherlands:Amsterdam,Hungary:Budapest,Colombia:Bogota,the Maldives:Male,Mongolia:Ulaanbaatar",(a)=>`The capital of ${a} is`);
+KV(GK,"Arunachal Pradesh:Itanagar,Assam:Dispur,Bihar:Patna,Chhattisgarh:Raipur,Goa:Panaji,Gujarat:Gandhinagar,Himachal Pradesh:Shimla,Jharkhand:Ranchi,Karnataka:Bengaluru,Madhya Pradesh:Bhopal,Manipur:Imphal,Meghalaya:Shillong,Mizoram:Aizawl,Nagaland:Kohima,Odisha:Bhubaneswar,Rajasthan:Jaipur,Sikkim:Gangtok,Tamil Nadu:Chennai,Telangana:Hyderabad,Tripura:Agartala,Uttar Pradesh:Lucknow,West Bengal:Kolkata,Maharashtra:Mumbai",(a)=>`The capital of the Indian state of ${a} is`);
+KV(GK,"Japan:Yen,the USA:US dollar,the UK:Pound sterling,China:Yuan,Russia:Ruble,Saudi Arabia:Riyal,the UAE:Dirham,Switzerland:Swiss franc,South Korea:Won,Thailand:Baht,Malaysia:Ringgit,Bangladesh:Taka,Indonesia:Rupiah,Vietnam:Dong,Turkey:Lira,Brazil:Real,South Africa:Rand,Kuwait:Kuwaiti dinar,Poland:Zloty,Sweden:Krona,Mexico:Mexican peso,Israel:Shekel,Iran:Rial,Nepal:Nepalese rupee",(a)=>`The currency of ${a} is`);
+KV(GK,"Godan:Premchand,Train to Pakistan:Khushwant Singh,Midnight's Children:Salman Rushdie,The White Tiger:Aravind Adiga,Anandamath:Bankim Chandra Chatterjee,Devdas:Sarat Chandra Chattopadhyay,Madhushala:Harivansh Rai Bachchan,The Guide:R. K. Narayan,Nineteen Eighty-Four:George Orwell,Animal Farm:George Orwell,Don Quixote:Miguel de Cervantes,War and Peace:Leo Tolstoy,The Odyssey:Homer,Paradise Lost:John Milton,Great Expectations:Charles Dickens,Wuthering Heights:Emily Bronte,Jane Eyre:Charlotte Bronte,Frankenstein:Mary Shelley,The Old Man and the Sea:Ernest Hemingway,Moby-Dick:Herman Melville,Les Miserables:Victor Hugo,The Alchemist:Paulo Coelho,Randamoozham:M. T. Vasudevan Nair,Khasakkinte Itihasam:O. V. Vijayan,Indulekha:O. Chandu Menon,Marthanda Varma:C. V. Raman Pillai,Pather Panchali:Bibhutibhushan Bandyopadhyay,Gora:Rabindranath Tagore,Kamayani:Jaishankar Prasad,A Passage to India:E. M. Forster",(a)=>`${a} was written by`);
+KV(GK,"the telephone:Alexander Graham Bell,the electric light bulb:Thomas Edison,the radio:Guglielmo Marconi,dynamite:Alfred Nobel,the printing press in Europe:Johannes Gutenberg,the smallpox vaccine:Edward Jenner,the rabies vaccine:Louis Pasteur,the periodic table:Dmitri Mendeleev,the electric battery:Alessandro Volta,the theory of evolution by natural selection:Charles Darwin,the World Wide Web:Tim Berners-Lee,the first powered aeroplane flight:the Wright brothers,the laws of planetary motion:Johannes Kepler,the electron:J. J. Thomson,X-rays:Wilhelm Rontgen,radioactivity:Henri Becquerel,the neutron:James Chadwick,the atomic nucleus:Ernest Rutherford",(a)=>`Who is associated with ${a}?`);
+KV(GK,"UNESCO:Paris,WHO:Geneva,the WTO:Geneva,UNICEF:New York,NATO:Brussels,OPEC:Vienna,Interpol:Lyon,the International Court of Justice:The Hague,the International Criminal Court:The Hague,the European Union:Brussels,the Asian Development Bank:Manila,the IAEA:Vienna,FAO:Rome,UNHCR:Geneva,UNEP:Nairobi,the International Olympic Committee:Lausanne,FIFA:Zurich,the International Labour Organization:Geneva,the African Union:Addis Ababa,NABARD:Mumbai,SEBI:Mumbai,DRDO:New Delhi,the International Cricket Council:Dubai",(a)=>`${a} is headquartered in`);
+KV(GK,"Kathakali:Kerala,Mohiniyattam:Kerala,Theyyam:Kerala,Pulikali:Kerala,Onam:Kerala,Bharatanatyam:Tamil Nadu,Pongal:Tamil Nadu,Kuchipudi:Andhra Pradesh,Odissi:Odisha,Rath Yatra at Puri:Odisha,Manipuri dance:Manipur,Sattriya:Assam,Bihu:Assam,Garba:Gujarat,Lohri:Punjab,Bhangra:Punjab,Durga Puja:West Bengal,The Hornbill Festival:Nagaland,Bathukamma:Telangana,Yakshagana:Karnataka,Ghoomar:Rajasthan,Chapchar Kut:Mizoram,Wangala:Meghalaya",(a)=>`${a} is most closely associated with which state?`);
+KV(GK,"Jim Corbett National Park:Uttarakhand,Kaziranga National Park:Assam,Ranthambore National Park:Rajasthan,Gir National Park:Gujarat,Periyar Tiger Reserve:Kerala,Bandipur National Park:Karnataka,Kanha National Park:Madhya Pradesh,Eravikulam National Park:Kerala,Keoladeo National Park:Rajasthan,Simlipal National Park:Odisha,Manas National Park:Assam,Tadoba Andhari Tiger Reserve:Maharashtra,Nagarhole National Park:Karnataka,Dachigam National Park:Jammu and Kashmir,Namdapha National Park:Arunachal Pradesh,Bhitarkanika National Park:Odisha,Valley of Flowers National Park:Uttarakhand,Mudumalai National Park:Tamil Nadu,Wayanad Wildlife Sanctuary:Kerala,Kuno National Park:Madhya Pradesh",(a)=>`${a} is located in`);
+KV(GK,"Delhi:Yamuna,Kolkata:Hooghly,Ahmedabad:Sabarmati,Lucknow:Gomti,Hyderabad:Musi,Vijayawada:Krishna,Nashik:Godavari,Surat:Tapi,Kota:Chambal,Srinagar:Jhelum,Cuttack:Mahanadi,Ayodhya:Sarayu,Ujjain:Shipra,Agra:Yamuna,Guwahati:Brahmaputra,Tiruchirappalli:Kaveri,Jabalpur:Narmada,Varanasi:Ganga,Ludhiana:Sutlej",(a)=>`The city of ${a} stands on the banks of the river`);
+KV(GK,"Au:Gold,Ag:Silver,Fe:Iron,Cu:Copper,Pb:Lead,Hg:Mercury,Sn:Tin,K:Potassium,W:Tungsten,Zn:Zinc,He:Helium,Ne:Neon,Ca:Calcium,Mg:Magnesium,Al:Aluminium,C:Carbon,N:Nitrogen,Cl:Chlorine,P:Phosphorus,Si:Silicon,S:Sulphur,Ni:Nickel",(a)=>`Which element has the chemical symbol ${a}?`);
+KV(GK,"Force:Newton,Pressure:Pascal,Power:Watt,Frequency:Hertz,Electrical resistance:Ohm,Potential difference:Volt,Electrical capacitance:Farad,Magnetic flux density:Tesla,Work:Joule,Temperature:Kelvin,Luminous intensity:Candela,Amount of substance:Mole,Electric charge:Coulomb,Inductance:Henry",(a)=>`The SI unit of ${a} is`);
+T(GK,["Night blindness is caused by deficiency of|Vitamin A","Beriberi is caused by deficiency of|Vitamin B1","Goitre is caused by deficiency of|Iodine","Anaemia is commonly caused by deficiency of|Iron","Poor blood clotting is linked to deficiency of|Vitamin K"],["Vitamin A","Vitamin B1","Vitamin C","Vitamin D","Vitamin K","Iodine","Iron"]);
+T(GK,["Malaria is spread by the|Anopheles mosquito","Dengue is spread by the|Aedes mosquito","Cholera is caused by|Vibrio cholerae","Tuberculosis is caused by|Mycobacterium tuberculosis"],["Anopheles mosquito","Aedes mosquito","Culex mosquito","Tsetse fly","Vibrio cholerae","Mycobacterium tuberculosis","Plasmodium","Salmonella"]);
+/* ---- Current Affairs ---- */
+T(CA,["The 2024 Summer Olympics were hosted by|France","The 2022 FIFA World Cup was hosted by|Qatar","The 2023 G20 Summit was hosted by|India","The 2024 G20 Summit was hosted by|Brazil","The 2025 G20 Summit was hosted by|South Africa","The 2022 Winter Olympics were hosted by|China","The 2026 Winter Olympics were hosted by|Italy","COP28 (2023) was hosted by the|UAE","COP29 (2024) was hosted by|Azerbaijan","COP30 (2025) was hosted by|Brazil","The 2023 BRICS Summit was hosted by|South Africa","The 2024 BRICS Summit was hosted by|Russia","The 2025 BRICS Summit was hosted by|Brazil","The 2023 Asian Games were hosted by|China","The 2026 Asian Games are being hosted by|Japan","The 2022 Commonwealth Games were hosted by the|UK","The 2024 Chess Olympiad was hosted by|Hungary","The 2022 Chess Olympiad was hosted by|India","The 2023 Men's Hockey World Cup was hosted by|India","Expo 2025 was hosted by|Japan","The 2032 Summer Olympics will be hosted by|Australia","The 2025 SCO Summit was hosted by|China","The 2024 SCO Summit was hosted by|Kazakhstan","The 2028 Summer Olympics will be hosted by the|USA"],["France","USA","Japan","Australia","Brazil","South Africa","India","China","Qatar","Russia","Italy","UAE","Azerbaijan","UK","Hungary","Kazakhstan","Canada","Germany"]);
+T(CA,["The 2026 FIFA World Cup is jointly hosted by the USA, Canada and|Mexico"],["Mexico","Brazil","Argentina","Spain"]);
+T(CA,["The 2023 ODI Cricket World Cup was won by|Australia","The 2024 ICC Men's T20 World Cup was won by|India","The 2022 ICC Men's T20 World Cup was won by|England","The 2025 ICC Champions Trophy was won by|India","The 2025 ICC Women's ODI World Cup was won by|India","The 2022 FIFA World Cup was won by|Argentina","UEFA Euro 2024 was won by|Spain","The 2023 Men's Hockey World Cup was won by|Germany","The 2024 Copa America was won by|Argentina"],["India","Australia","England","South Africa","New Zealand","Pakistan","Argentina","France","Spain","Germany"]);
+T(CA,["IPL 2022 was won by|Gujarat Titans","IPL 2023 was won by|Chennai Super Kings","IPL 2024 was won by|Kolkata Knight Riders","IPL 2025 was won by|Royal Challengers Bengaluru"],["Gujarat Titans","Chennai Super Kings","Kolkata Knight Riders","Royal Challengers Bengaluru","Mumbai Indians","Rajasthan Royals","Sunrisers Hyderabad"]);
+T(CA,["The 2024 Australian Open men's singles was won by|Jannik Sinner","The 2024 French Open men's singles was won by|Carlos Alcaraz","The 2024 Wimbledon men's singles was won by|Carlos Alcaraz","The 2025 French Open men's singles was won by|Carlos Alcaraz","The 2025 Wimbledon men's singles was won by|Jannik Sinner"],["Jannik Sinner","Carlos Alcaraz","Novak Djokovic","Rafael Nadal","Daniil Medvedev"]);
+T(CA,["D. Gukesh won the 2024 World Chess Championship by defeating|Ding Liren"],["Ding Liren","Magnus Carlsen","Fabiano Caruana","Ian Nepomniachtchi"]);
+T(CA,["Who won the javelin silver for India at Paris 2024?|Neeraj Chopra","Who won two bronze medals in shooting for India at Paris 2024?|Manu Bhaker"],["Neeraj Chopra","Arshad Nadeem","Manu Bhaker","Swapnil Kusale","Sumit Antil"]);
+T(CA,["India's total medal count at the Paris 2024 Olympics was|6","India's total medal count at the 2023 Asian Games was|107"],["6","5","7","4","8","107","100","98","115"]);
+T(CA,["The 2023 Nobel Peace Prize was awarded to|Narges Mohammadi","The 2024 Nobel Peace Prize was awarded to|Nihon Hidankyo","The 2025 Nobel Peace Prize was awarded to|Maria Corina Machado"],["Narges Mohammadi","Nihon Hidankyo","Maria Corina Machado","Maria Ressa","Abiy Ahmed"]);
+T(CA,["The 2022 Nobel Prize in Literature was awarded to|Annie Ernaux","The 2023 Nobel Prize in Literature was awarded to|Jon Fosse","The 2024 Nobel Prize in Literature was awarded to|Han Kang","The 2025 Nobel Prize in Literature was awarded to|Laszlo Krasznahorkai"],["Annie Ernaux","Jon Fosse","Han Kang","Laszlo Krasznahorkai","Abdulrazak Gurnah","Louise Gluck"]);
+T(CA,["The 2024 Nobel Prize in Physics was shared by John Hopfield and|Geoffrey Hinton","Demis Hassabis shared the 2024 Chemistry Nobel for work on|Protein structure prediction","Katalin Kariko and Drew Weissman won the 2023 Medicine Nobel for|mRNA vaccine technology","The 2024 Economics Nobel was shared by Simon Johnson, James Robinson and|Daron Acemoglu","The 2023 Nobel in Economic Sciences was awarded to|Claudia Goldin"],["Geoffrey Hinton","Yann LeCun","Protein structure prediction","CRISPR gene editing","mRNA vaccine technology","Immune checkpoint therapy","Daron Acemoglu","Claudia Goldin","Esther Duflo","Paul Krugman","Yoshua Bengio","Lithium-ion batteries"]);
+T(CA,["The 2022 International Booker Prize winner Tomb of Sand was written by|Geetanjali Shree","Heart Lamp, winner of the 2025 International Booker Prize, was written by|Banu Mushtaq"],["Geetanjali Shree","Banu Mushtaq","Arundhati Roy","Kiran Desai"]);
+T(CA,["The Oscar for Best Documentary Short in 2023 went to|The Elephant Whisperers","The Dadasaheb Phalke Award for 2023 was given to Malayalam actor|Mohanlal","Which former PM was honoured with the Bharat Ratna in 2024?|P. V. Narasimha Rao"],["The Elephant Whisperers","Writing with Fire","Last Film Show","Mohanlal","Mammootty","Rajinikanth","P. V. Narasimha Rao","Rajiv Gandhi","Manmohan Singh","Chandra Shekhar"]);
+Y(CA,["Chandrayaan-3 made a soft landing on the Moon in|2023","India's Aditya-L1 solar mission was launched in|2023","The Pran Pratishtha at the Ram Mandir in Ayodhya took place in|2024","The Women's Reservation Act (Nari Shakti Vandan Adhiniyam) was passed in|2023","The Bharatiya Nyaya Sanhita came into effect in|2024","The Digital Personal Data Protection Act was passed in|2023","India's 18th Lok Sabha general election was held in|2024","Operation Sindoor was carried out in|2025","The Pahalgam terror attack took place in|2025","The Maha Kumbh at Prayagraj was held in|2025","Uttarakhand implemented the Uniform Civil Code in|2025","INS Vikrant, India's first indigenous aircraft carrier, was commissioned in|2022","5G services were launched in India in|2022","The RBI began the digital rupee pilot in|2022","Droupadi Murmu became President of India in|2022","The International Year of Millets was observed in|2023","The Agnipath scheme was launched in|2022","The Atal Setu (Mumbai Trans Harbour Link) was inaugurated in|2024","India's SpaDeX docking experiment succeeded in|2025","Shubhanshu Shukla became the first Indian to visit the International Space Station in|2025","The GST Council approved a simplified two-slab rate structure in|2025","Cheetahs were reintroduced at Kuno National Park in|2022","The first Vande Bharat Express began running in|2019","Demonetisation of Rs 500 and Rs 1000 notes took place in|2016","The Citizenship Amendment Act was passed in|2019","Article 370 was abrogated in|2019","The National Education Policy was approved in|2020","The Chandrayaan-2 mission was launched in|2019","The Supreme Court's Ayodhya verdict was delivered in|2019","Sheikh Hasina resigned as Bangladesh's Prime Minister in|2024","Pope Leo XIV was elected in|2025","Donald Trump began his second term as US President in|2025","Keir Starmer became UK Prime Minister in|2024","Mark Carney became Canada's Prime Minister in|2025","Hamas's attack on Israel that began a major war took place in|2023","Syria's Assad government fell in|2024","OpenAI released ChatGPT in|2022","The UK hosted the first AI Safety Summit in|2023","Russia's full-scale invasion of Ukraine began in|2022","Queen Elizabeth II died in|2022","Vizhinjam International Seaport in Kerala was commissioned in|2025","B. R. Gavai became Chief Justice of India in|2025","C. P. Radhakrishnan was elected Vice-President in|2025","The PM Jan Dhan Yojana was launched in|2014","Startup India was launched in|2016","PM-KISAN was launched in|2019","Ayushman Bharat PM-JAY was launched in|2018","The Swachh Bharat Mission was launched in|2014","Make in India was launched in|2014","The Jal Jeevan Mission was launched in|2019","PM Ujjwala Yojana was launched in|2016","PM Gati Shakti was launched in|2021","PM Surya Ghar Muft Bijli Yojana was launched in|2024"]);
+T(CA,["Chandrayaan-3's rover was named|Pragyan","India's human spaceflight programme is called|Gaganyaan","India's first astronaut in space was|Rakesh Sharma"],["Pragyan","Vikram","Gaganyaan","Mangalyaan","Chandrayaan","Aditya","Rakesh Sharma","Kalpana Chawla","Shubhanshu Shukla","Ravish Malhotra"]);
+T(CA,["Vizhinjam International Seaport is located in|Kerala","The new Pamban rail bridge is located in|Tamil Nadu","The Chenab rail bridge is located in|Jammu and Kashmir","The Sudarshan Setu connects Okha and Beyt Dwarka in|Gujarat"],["Kerala","Tamil Nadu","Jammu and Kashmir","Gujarat","Maharashtra","Karnataka"]);
+T(CA,["Who became Chief Justice of India in November 2024?|Sanjiv Khanna","Union Budget 2025-26 was presented by|Nirmala Sitharaman","Effectively no income tax up to this income was announced in Budget 2025-26|Rs 12 lakh","UPI is operated by|NPCI","Who became Sri Lanka's President in 2024?|Anura Kumara Dissanayake","Who heads Bangladesh's interim government formed in August 2024?|Muhammad Yunus","Who won the 2024 US presidential election?|Donald Trump","Who became UK Prime Minister after the 2024 election?|Keir Starmer","Who succeeded Pope Francis?|Pope Leo XIV"],["Sanjiv Khanna","D. Y. Chandrachud","B. R. Gavai","N. V. Ramana","Nirmala Sitharaman","Arun Jaitley","P. Chidambaram","Rs 12 lakh","Rs 7 lakh","Rs 10 lakh","Rs 5 lakh","NPCI","RBI","SEBI","NABARD","Anura Kumara Dissanayake","Ranil Wickremesinghe","Sajith Premadasa","Muhammad Yunus","Khaleda Zia","Tarique Rahman","Donald Trump","Kamala Harris","Joe Biden","Keir Starmer","Rishi Sunak","Boris Johnson","Pope Leo XIV","Pope Benedict XVI","Pope John Paul II","Pope Pius XII"]);
+KV(CA,"National Science Day:28 February,National Youth Day:12 January,Republic Day:26 January,Army Day:15 January,International Women's Day:8 March,World Water Day:22 March,World Health Day:7 April,Earth Day:22 April,World Environment Day:5 June,International Yoga Day:21 June,World Population Day:11 July,Kargil Vijay Diwas:26 July,National Sports Day:29 August,National Space Day:23 August,Teachers' Day in India:5 September,Engineers' Day in India:15 September,Hindi Diwas:14 September,Gandhi Jayanti:2 October,United Nations Day:24 October,Children's Day in India:14 November,Constitution Day of India:26 November,Human Rights Day:10 December,National Education Day:11 November,Doctors' Day in India:1 July,International Labour Day:1 May,World Wildlife Day:3 March,World Radio Day:13 February",(a)=>`${a} is observed on`);
+T(CA,["PM Jan Dhan Yojana aims at|Financial inclusion","PM Ujjwala Yojana provides|Clean cooking fuel","Ayushman Bharat PM-JAY provides|Health insurance cover","PM-KISAN provides|Income support to farmers","The Jal Jeevan Mission aims to provide|Tap water to rural homes","The Swachh Bharat Mission focuses on|Sanitation","The Skill India Mission focuses on|Skill training","PM Awas Yojana focuses on|Housing for all","MGNREGA guarantees|Rural wage employment","PM Mudra Yojana provides|Loans to small businesses","PM Fasal Bima Yojana offers|Crop insurance","PM Surya Ghar Muft Bijli Yojana promotes|Rooftop solar power","PM Vishwakarma Yojana supports|Traditional artisans","Beti Bachao Beti Padhao focuses on|Girl child welfare","Startup India supports|Startups and entrepreneurs","Make in India promotes|Domestic manufacturing","PM Gati Shakti is a|Infrastructure master plan","Poshan Abhiyaan targets|Nutrition","The National Hydrogen Mission promotes|Green hydrogen","Atal Pension Yojana is a|Pension scheme"],["Financial inclusion","Clean cooking fuel","Health insurance cover","Income support to farmers","Tap water to rural homes","Sanitation","Skill training","Housing for all","Rural wage employment","Loans to small businesses","Crop insurance","Rooftop solar power","Traditional artisans","Girl child welfare","Startups and entrepreneurs","Domestic manufacturing","Infrastructure master plan","Nutrition","Green hydrogen","Pension scheme"]);
+Y(CA,["The 17th Lok Sabha general election was held in|2019","The Pulwama attack took place in|2019","The Balakot air strike took place in|2019","India's Mangalyaan (Mars Orbiter Mission) was launched in|2013","The three farm laws were repealed in|2021","The delayed Tokyo Olympics were held in|2021","Neeraj Chopra won Olympic javelin gold in|2021","The Taliban took over Kabul in|2021","WHO declared COVID-19 a pandemic in|2020","India began its COVID-19 vaccination drive in|2021","The UK formally left the European Union in|2020","The devastating Kerala floods occurred in|2018","The Wayanad landslides (Mundakkai-Chooralmala) occurred in|2024","Kochi Water Metro was inaugurated in|2023","Kerala's first Vande Bharat Express began in|2023","Skyroot's Vikram-S, India's first private rocket, was launched in|2022","Rajpath in New Delhi was renamed Kartavya Path in|2022","India took over the G20 presidency in|2022","The Women's Premier League (WPL) began in|2023","India's women won the first Under-19 T20 World Cup in|2023"]);
+T(CA,["The first state to implement the Uniform Civil Code was|Uttarakhand","The G20 Leaders' Summit 2023 was held in|New Delhi","The Kochi Water Metro is in the state of|Kerala","The first batch of cheetahs brought to India in 2022 came from|Namibia","The Atal Setu sea bridge connects Mumbai with|Navi Mumbai"],["Uttarakhand","Gujarat","Goa","Assam","New Delhi","Mumbai","Bengaluru","Kolkata","Kerala","Tamil Nadu","Namibia","South Africa","Kenya","Botswana","Navi Mumbai","Thane","Pune","Panvel"]);
+/* ---- English, Reasoning and Mental Ability expansion (appended; earlier ids unchanged) ---- */
+const pushU=q=>{if(seen.has(q.q))return false;seen.add(q.q);ALL.push(q);return true};
+const nq=(s,q,a,u,e,f=x=>x)=>pushU(n(s,q,a,u,e,f));
+const shs=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+KV(EN,"Brief:Short,Candid:Frank,Diligent:Hardworking,Eager:Keen,Fragile:Delicate,Generous:Liberal,Hostile:Unfriendly,Inevitable:Unavoidable,Jovial:Cheerful,Lucid:Clear,Meagre:Scanty,Obstinate:Stubborn,Pensive:Thoughtful,Quaint:Old-fashioned,Serene:Calm,Tedious:Boring,Vivid:Bright,Wary:Cautious,Barren:Infertile,Conceal:Hide,Dwindle:Decrease,Endeavour:Attempt,Frugal:Thrifty,Gloomy:Dismal,Haughty:Arrogant,Immense:Vast,Jeopardy:Danger,Lethargic:Sluggish,Mundane:Ordinary,Novice:Beginner,Opulent:Wealthy,Spurious:Fake,Vacant:Empty,Zenith:Peak,Abandon:Desert,Bizarre:Strange,Commence:Begin,Dubious:Doubtful,Enigma:Puzzle,Feeble:Weak,Gratitude:Thankfulness,Hilarious:Funny,Indolent:Lazy,Mediocre:Average,Abstain:Refrain,Adjacent:Neighbouring,Blunder:Mistake,Disperse:Scatter,Fertile:Productive,Hamper:Hinder,Obsolete:Outdated,Amend:Revise",a=>`Choose the word closest in meaning to "${a}"`);
+KV(EN,"Arrogant:Humble,Bright:Dim,Cheap:Expensive,Cruel:Kind,Dangerous:Safe,Deep:Shallow,Early:Late,Empty:Full,Fast:Slow,Guilty:Innocent,Hard:Soft,Honest:Dishonest,Increase:Decrease,Interior:Exterior,Joy:Sorrow,Knowledge:Ignorance,Love:Hatred,Major:Minor,Optimist:Pessimist,Permanent:Temporary,Rare:Common,Rich:Poor,Strong:Weak,Success:Failure,Sweet:Bitter,Thick:Thin,Wide:Narrow,Wise:Foolish,Accept:Reject,Ascend:Descend,Attract:Repel,Create:Destroy,Encourage:Discourage,Forget:Remember,Include:Exclude,Mature:Immature,Natural:Artificial,Praise:Criticise,Public:Private,Smooth:Rough,Urban:Rural,Wild:Tame,Generous:Stingy",a=>`Choose the word opposite in meaning to "${a}"`);
+KV(EN,"one who loves books:Bibliophile,one who eats too much:Glutton,a person who does not believe in God:Atheist,present everywhere:Omnipresent,a government by the people:Democracy,all-powerful:Omnipotent,fear of heights:Acrophobia,fear of closed spaces:Claustrophobia,a place where birds are kept:Aviary,a place where bees are kept:Apiary,a person who walks in sleep:Somnambulist,one who hates mankind:Misanthrope,a government by the rich:Plutocracy,the killing of a king:Regicide,the killing of one's brother:Fratricide,a medicine that cures all diseases:Panacea,that which cannot be read:Illegible,that which cannot be believed:Incredible,a speech delivered without preparation:Extempore,the story of one's own life written by oneself:Autobiography,all-knowing:Omniscient,one who lives alone away from society:Hermit,the study of ancient remains:Archaeology",a=>`Choose one word for: ${a}`);
+KV(EN,"To spill the beans:To reveal a secret,To hit the nail on the head:To say exactly the right thing,Under the weather:Feeling unwell,A blessing in disguise:A good thing that seems bad at first,To cost an arm and a leg:To be very expensive,To let the cat out of the bag:To reveal a secret by mistake,To bite the bullet:To face a difficult situation bravely,To burn the midnight oil:To work late into the night,To cry over spilt milk:To regret what cannot be changed,The ball is in your court:It is your turn to decide,To break a leg:To wish good luck,A dime a dozen:Very common,To hit the sack:To go to bed,To pull someone's leg:To joke with someone,To beat around the bush:To avoid the main point,To call it a day:To stop work for the day,To cut corners:To do something cheaply and carelessly,On cloud nine:Extremely happy,To face the music:To accept the consequences,To add fuel to the fire:To make a bad situation worse,To bark up the wrong tree:To follow a wrong course,In hot water:In trouble,To kill two birds with one stone:To achieve two aims at once,To throw in the towel:To give up,To sit on the fence:To stay neutral",a=>`The idiom "${a}" means`);
+T(EN,["A group of lions is called a|Pride","A group of wolves is called a|Pack","A group of fish is called a|School","A group of cattle is called a|Herd","A group of crows is called a|Murder","A group of bees is called a|Swarm","A group of singers is called a|Choir","A group of ships is called a|Fleet","A group of stars is called a|Constellation","A bunch of flowers is called a|Bouquet"]);
+T(EN,["The plural of mouse is|Mice","The plural of tooth is|Teeth","The plural of person is|People","The plural of criterion is|Criteria","The plural of phenomenon is|Phenomena","The plural of datum is|Data","The plural of cactus is|Cacti","The plural of foot is|Feet","The plural of woman is|Women","The plural of leaf is|Leaves"]);
+`He has been working here ___ 2019.|since|for|from|at
+She is senior ___ me.|to|than|from|over
+I prefer tea ___ coffee.|to|than|over|from
+Each of the students ___ a book.|has|have|are|were
+If I ___ you, I would apologise.|were|am|was|be
+She asked me where ___.|I was going|was I going|am I going|I am going
+Hardly had he left ___ it started to rain.|when|than|then|before
+He is the ___ of the two brothers.|taller|tallest|more tall|most tall
+Please divide the sweets ___ the two of you.|between|among|within|across
+I look forward to ___ you.|meeting|meet|met|have met
+He insisted ___ paying the bill.|on|to|for|with
+She is afraid ___ dogs.|of|from|with|at
+The train ___ before we reached the station.|had left|has left|have left|leaves
+No sooner had she entered ___ the phone rang.|than|when|then|that
+One of my friends ___ a doctor.|is|are|were|have been
+He suggested ___ early.|leaving|to leave|leave|that leaving
+The man ___ car was stolen filed a complaint.|whose|who|whom|which
+She sings ___ than her sister.|better|best|more good|well
+I have not seen him ___ last week.|since|for|from|in
+Scarcely had we reached ___ it began to snow.|when|than|then|as
+He is accused ___ theft.|of|for|with|about
+Neither the teacher nor the students ___ present.|were|was|is|has been
+He speaks as if he ___ everything.|knew|knows|know|has known
+Choose the correct sentence.|He doesn't like it.|He don't like it.|He not likes it.|He doesn't likes it.
+The news ___ shocking.|was|were|are|have been
+He ___ a doctor for ten years.|has been|is|was|are`.split("\n").forEach(l=>{const p=l.split("|");pushU(mkS(EN,p[0],p[1],p.slice(2)))});
+`Separate|Seperate|Separete|Sepperate
+Definitely|Definately|Definitly|Defenitely
+Occurrence|Occurence|Ocurrence|Occurrance
+Embarrass|Embarass|Embarras|Embaress
+Privilege|Priviledge|Privelege|Privilige
+Receive|Recieve|Receve|Receeve
+Government|Goverment|Governmant|Govenment
+Maintenance|Maintainance|Maintenence|Maintanance
+Conscience|Consciance|Concience|Conshience
+Rhythm|Rythm|Rhythem|Rhythym
+Calendar|Calender|Calandar|Calendor
+Environment|Enviroment|Environmant|Enviornment
+Committee|Comittee|Commitee|Commitie
+Millennium|Milennium|Millenium|Milenium
+Parliament|Parliment|Parlament|Parliamant
+Independent|Independant|Independint|Indipendent
+Beginning|Begining|Beginnning|Begginning
+Library|Libary|Librery|Liberary
+Weird|Wierd|Weired|Wired
+Pronunciation|Pronounciation|Pronunciaton|Pronunsiation`.split("\n").forEach(l=>{const p=l.split("|");ALL.push(mkS(EN,"Which of these is spelt correctly?",p[0],p.slice(1)))});
+/* Logical and analytical reasoning */
+const CK=["Apple,Mango,Banana,Grapes,Orange,Papaya,Guava","Potato,Carrot,Spinach,Cabbage,Onion,Brinjal,Cauliflower","Tiger,Elephant,Zebra,Horse,Camel,Deer","Sparrow,Eagle,Crow,Parrot,Peacock,Pigeon","Mars,Venus,Jupiter,Saturn,Neptune,Uranus","Iron,Copper,Gold,Silver,Zinc,Tin","Bus,Train,Car,Truck,Bicycle,Scooter","Hindi,Tamil,Malayalam,Telugu,Kannada,Bengali","Ganga,Yamuna,Godavari,Narmada,Kaveri,Krishna","Cricket,Hockey,Football,Tennis,Badminton,Kabaddi"].map(s=>s.split(","));
+let c1=0;for(let t=0;t<400&&c1<44;t++){const x=ri(0,CK.length-1),y=ri(0,CK.length-1);if(x===y)continue;const a=shs(CK[x]).slice(0,3),b=pk(CK[y]);if(pushU(mkS(LR,`Which one is the odd one out: ${shs([...a,b]).join(', ')}?`,b,a,'The other three belong to the same group')))c1++}
+{const AN=`Author|Book|Painter|Painting
+Doctor|Patient|Teacher|Student
+Fish|Water|Bird|Air
+Pen|Write|Knife|Cut
+Hot|Cold|Day|Night
+Foot|Shoe|Hand|Glove
+Cow|Calf|Dog|Puppy
+Day|Week|Month|Year
+Eye|Vision|Ear|Hearing
+Cat|Kitten|Horse|Foal
+Needle|Sew|Brush|Paint
+Book|Library|Painting|Gallery
+Kilometre|Distance|Kilogram|Mass
+Thermometer|Temperature|Barometer|Pressure
+Lawyer|Court|Doctor|Clinic
+India|Rupee|Japan|Yen
+Delhi|India|Paris|France
+Ink|Pen|Lead|Pencil
+Sheep|Wool|Cow|Milk
+Pilot|Aeroplane|Driver|Car
+Wing|Bird|Fin|Fish
+Ear|Hear|Nose|Smell
+Cobbler|Shoes|Tailor|Clothes
+Chef|Kitchen|Farmer|Field
+Sunday|Monday|January|February
+Hand|Wrist|Leg|Ankle`.split("\n").map(l=>l.split("|"));const P=AN.map(r=>r[3]);AN.forEach(r=>pushU(mkS(LR,`${r[0]} : ${r[1]} :: ${r[2]} : ?`,r[3],pk3(P,r[3]),'Same relationship in both pairs')))}
+const ord=n=>n+(['th','st','nd','rd'][(n%10>3||Math.floor(n%100/10)===1)?0:n%10]);
+c1=0;for(let t=0;t<400&&c1<22;t++){const k=ri(3,18),l=ri(3,18);if(nq(LR,`In a ${pk(['queue','row'])}, ${pk(['Ravi','Anita','Suresh','Fatima','Joseph','Meera'])} is ${ord(k)} from the front and ${ord(l)} from the back. How many people are there in all?`,k+l-1,1,`${k} + ${l} − 1`))c1++}
+for(let h=1;h<=11;h++){const a=Math.min(30*h,360-30*h);nq(LR,`What is the angle between the hands of a clock at ${h}:00?`,a,30,'Each hour mark is 30°',x=>x+'°')}
+for(let h=1;h<=12;h++){let a=Math.abs(30*h-165);if(a>180)a=360-a;nq(LR,`What is the angle between the hands of a clock at ${h}:30?`,a,15,'Hour hand moves 0.5° per minute, minute hand 6°',x=>x+'°')}
+[["doctors","graduates","educated people"],["roses","flowers","plants"],["cars","vehicles","machines"],["sparrows","birds","animals"],["teachers","professionals","workers"],["squares","rectangles","quadrilaterals"],["apples","fruits","foods"],["poets","writers","artists"],["whales","mammals","animals"],["pens","stationery items","objects"],["rivers","water bodies","natural features"],["lions","cats","mammals"]].forEach(([A,B,C])=>pushU(mkS(LR,`All ${A} are ${B}. All ${B} are ${C}. Which conclusion definitely follows?`,`All ${A} are ${C}`,[`All ${C} are ${A}`,`No ${A} are ${C}`,`All ${C} are ${B}`],'A chain of "all" statements')));
+`Pointing to a man, Meera said, "He is the son of my father's only sister." How is the man related to Meera?|Cousin|Brother|Uncle|Nephew
+Rahul's mother's brother's son is Rahul's|Cousin|Brother|Uncle|Nephew
+A is B's sister. C is B's mother. D is C's father. How is A related to D?|Granddaughter|Daughter|Niece|Sister
+If X is the brother of Y's father, then X is Y's|Uncle|Cousin|Grandfather|Brother
+If P is the mother of Q and Q is the sister of R, then P is R's|Mother|Aunt|Grandmother|Sister
+My mother's mother is my|Maternal grandmother|Aunt|Paternal grandmother|Mother-in-law
+The daughter of my father's brother is my|Cousin|Sister|Niece|Aunt
+Anil is the father of Sunil. Sunil is the father of Ravi. Ravi is Anil's|Grandson|Son|Nephew|Brother
+A's father is B's son. B is A's|Grandfather|Father|Uncle|Brother
+Pointing to a photograph, a man said, "I have no brother or sister, but that man's father is my father's son." Whose photograph was it?|His son|Himself|His father|His nephew`.split("\n").forEach(l=>{const p=l.split("|");pushU(mkS(LR,p[0],p[1],p.slice(2)))});
+/* General mental ability */
+{const ex=[()=>{const a=ri(5,40),b=ri(2,12),c=ri(2,9),d=ri(1,30);return[`${a} + ${b} × ${c} − ${d}`,a+b*c-d]},()=>{const c=ri(2,9),d=ri(2,9),a=ri(2,12),b=ri(2,12);return[`${a} × ${b} − ${c*d} ÷ ${d}`,a*b-c]},()=>{const a=ri(3,20),b=ri(3,20),c=ri(2,9),d=ri(1,30);return[`(${a} + ${b}) × ${c} − ${d}`,(a+b)*c-d]},()=>{const a=ri(20,90),b=ri(2,20),c=ri(2,9),d=ri(2,9);return[`${a} − ${b} + ${c} × ${d}`,a-b+c*d]},()=>{const b=ri(2,9),a=b*ri(2,12),c=ri(2,9),d=ri(2,9);return[`${a} ÷ ${b} + ${c} × ${d}`,a/b+c*d]}];
+c1=0;for(let t=0;t<600&&c1<60;t++){const[e,v]=pk(ex)();if(nq(GM,`Simplify: ${e}`,v,ri(1,3)*2,`Follow BODMAS: ${e} = ${v}`))c1++}}
+c1=0;for(let t=0;t<400&&c1<30;t++){const k=pk([3,4,5,6,7,8,9,11,12,13]),m=ri(40,400);if(nq(GM,`How many multiples of ${k} are there from 1 to ${m}?`,Math.floor(m/k),1,`${m} ÷ ${k}, ignoring the remainder`))c1++}
+{const leap=y=>(y%4===0&&y%100!==0)||y%400===0,rl=b=>{for(;;){const y=ri(1900,2100);if(leap(y)===b)return y}};
+c1=0;for(let t=0;t<400&&c1<22;t++){const L=rl(true),o=new Set();while(o.size<3){const y=rl(false);if(y!==L)o.add(y)}const all=[L,...o].sort((x,y)=>x-y);if(pushU(mkS(GM,`Which of these years is a leap year: ${all.join(', ')}?`,L,[...o],'Divisible by 4 is leap, but century years must be divisible by 400')))c1++}}
+{const ft=m=>{m=((m%1440)+1440)%1440;let h=Math.floor(m/60);const mm=m%60,ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${String(mm).padStart(2,'0')} ${ap}`};
+c1=0;for(let t=0;t<400&&c1<26;t++){const s=Math.round(ri(60,1200)/5)*5,dh=ri(1,7),dm=pk([5,10,15,20,25,30,35,40,45,50,55]),e=s+dh*60+dm;if(pushU(mkS(GM,`A train departs at ${ft(s)} and the journey takes ${dh} h ${dm} min. At what time does it arrive?`,ft(e),[ft(e+10),ft(e-10),ft(e+30)],'Add the journey time to the departure time')))c1++}}
+c1=0;for(let t=0;t<200&&c1<20;t++){const h=ri(1,12),m=pk([5,10,15,20,30,45]);if(nq(GM,`How many minutes are there in ${h} hours ${m} minutes?`,h*60+m,10,`${h} × 60 + ${m}`))c1++}
+c1=0;for(let t=0;t<200&&c1<12;t++){const d=ri(1,9),h=ri(1,23);if(nq(GM,`How many hours are there in ${d} days ${h} hours?`,d*24+h,12,`${d} × 24 + ${h}`))c1++}
+c1=0;for(let t=0;t<300&&c1<22;t++){const x=ri(6,40);if(nq(GM,`A is twice as old as B. The sum of their ages is ${3*x}. How old is A?`,2*x,2,`B = ${x}, so A = ${2*x}`,v=>v+' years'))c1++}
+const SECS=[GK,CA,EN,NA,QR,LR,GM];
+ALL.forEach((q,k)=>q.id=k);
+const TARGET={"General Knowledge":215,"Current Affairs":215,"English":214,"Numerical Ability":214,"Quantitative Reasoning":214,"Logical & Analytical Reasoning":214,"General Mental Ability":214};
+const BANK=[];SECS.forEach(s=>{const p=ALL.filter(q=>q.s===s);BANK.push(...shs(p.filter(q=>q.id<HAND)).concat(shs(p.filter(q=>q.id>=HAND))).slice(0,TARGET[s]))});
+
+/* ---------- app ---------- */
+const SYNC_URL="https://script.google.com/macros/s/AKfycbyJSS9sZ9OlK30pdvLjF4QvkAjJO060koI3L11a-ROX2ZuATpkeX53lH6c2pT1MIhQ5pg/exec";
+const SYNC=/^https:\/\//.test(SYNC_URL);
+ALL.forEach((q,k)=>q.id=k);
+const A=document.getElementById('app'),KEY='cuetgt:v3';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DB={users:{},outbox:[]},mem=false;
+try{const r=localStorage.getItem(KEY)||localStorage.getItem('cuetgt:v2');if(r){const o=JSON.parse(r);DB.users=o.users||{}}
+const ob=localStorage.getItem(KEY+':ob');if(ob)DB.outbox=JSON.parse(ob)}catch(e){mem=true}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({users:DB.users}));localStorage.setItem(KEY+':ob',JSON.stringify(DB.outbox))}catch(e){mem=true}};
+const hs=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const pc=a=>Math.max(0,a.score)/a.max*100,avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,rd=Math.round;
+const dt=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'2-digit'});
+const cnt=s=>BANK.filter(q=>q.s===s).length;
+let st='login',me=null,cur=null,ro=false,msg='',cf=null,wrongOnly=false,sel=new Set(SECS),N=50,mode='test',qs=[],i=0,ans=[],secs=0,limit=0,tm=null,last=null,bk='',showBk=false;
+let TD={users:{}},tkey='',tt='ov',tAt=0,qf='',cl2='',busy=false;
+const UX=()=>(ro?TD:DB).users[cur];
+const $=id=>document.getElementById(id).value.trim();
+const ask=(k,fn)=>{if(cf===k){cf=null;fn()}else{cf=k;draw()}};
+const err=m=>{msg=m;draw()};
+function start(){const name=$('nm').replace(/\s+/g,' '),cls=$('cl').toUpperCase().slice(0,12);
+if(name.length<2)return err('Please type your name.');
+const low=name.toLowerCase();let id=Object.keys(DB.users).find(k=>DB.users[k].name.toLowerCase()===low);
+if(!id){id='s'+hs(low);DB.users[id]={name,cls,created:Date.now(),target:70,attempts:[]}}else if(cls)DB.users[id].cls=cls;
+save();enter(id)}
+function enter(u){me=cur=u;ro=false;msg='';st='dash';flush();draw()}
+function logout(){me=cur=null;ro=false;st='login';msg='';draw()}
+async function post(o){const r=await fetch(SYNC_URL,{method:'POST',body:JSON.stringify(o)});return r.json()}
+async function flush(){if(!SYNC||busy||!DB.outbox.length)return;busy=true;
+try{for(const x of DB.outbox.slice()){const r=await post({action:'submit',...x});if(r.ok)DB.outbox=DB.outbox.filter(y=>y!==x);else break}}catch(e){}
+busy=false;save();if(st==='res')draw()}
+function setTarget(){const v=+document.getElementById('tg').value;if(v>=1&&v<=100){DB.users[cur].target=rd(v);save();draw()}}
+function chart(at,tg){
+if(at.length<2)return '<p class="mu">Complete 2 or more tests to see the progress chart.</p>';
+at=at.slice(-30);const W=320,H=150,P=26,x=k=>P+k*(W-2*P)/(at.length-1),y=v=>H-P-v/100*(H-2*P);
+const pts=at.map((a,k)=>[x(k),y(pc(a))]);
+return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Score trend by attempt">
+${[0,50,100].map(v=>`<line x1="${P}" x2="${W-P}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--bd)"/><text x="2" y="${y(v)+4}" font-size="10" style="fill:var(--mu)">${v}%</text>`).join('')}
+<line x1="${P}" x2="${W-P}" y1="${y(tg)}" y2="${y(tg)}" stroke-dasharray="4 3" style="stroke:var(--bad)"/>
+<polyline fill="none" stroke-width="2.5" style="stroke:var(--ac)" points="${pts.map(p=>p.join(',')).join(' ')}"/>
+${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" style="fill:var(--ac)"/>`).join('')}</svg>
+<p class="mu">Green line: scores. Red dashed line: target (${tg}%).</p>`}
+function mistakes(u){const m={};u.attempts.forEach(a=>a.qa.forEach(([id,ch])=>{if(ch!==null)m[id]=ch===ALL[id].c}));return Object.keys(m).filter(k=>!m[k]).map(Number)}
+function secAgg(at){const g={};at.forEach(a=>{for(const s in a.by){const x=g[s]=g[s]||[0,0];x[0]+=a.by[s][0];x[1]+=a.by[s][1]}});return g}
+function dash(){
+const u=UX(),at=u.attempts,P=at.map(pc),best=P.length?Math.max(...P):0,lt=P.length?P[P.length-1]:0,tg=u.target||70;
+let imp='Take at least 2 tests to see the improvement.';
+if(at.length>=2){const k=Math.min(3,Math.floor(at.length/2)),b=avg(P.slice(0,k)),r=avg(P.slice(-k)),d=rd(r-b),dl=rd(lt-P[P.length-2]);
+imp=`<b class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d)}%</b> since the start (first ${k} avg ${rd(b)}% → latest ${k} avg ${rd(r)}%). Last test vs the one before: ${dl>=0?'+':''}${dl}%.`}
+const g=secAgg(at),rows=SECS.filter(s=>g[s]).map(s=>[s,g[s][0]/g[s][1]*100,g[s][1]]).sort((a,b)=>a[1]-b[1]);
+const rec=P.length?avg(P.slice(-3)):0,gap=Math.max(0,rd(tg-rec)),mk=mistakes(u);
+A.innerHTML=`<div class="top"><h1>${ro?esc(u.name):'Hi, '+esc(u.name)}</h1>${ro?'<button onclick="st=\'teacher\';ro=false;cur=null;draw()">Back</button>':'<button onclick="logout()">Log out</button>'}</div>
+${ro&&u.cls?`<p class="mu">Class: ${esc(u.cls)}</p>`:''}
+${ro?'':`<div class="hero2"><div><div class="mu2">Daily practice</div><b>Today's 50 questions</b><span>${(()=>{const s=seenOf(u);return BANK.filter(q=>!s.has(q.id)).length})()} new questions left · balanced across all sections</span></div><button onclick="daily()">Start</button></div>`}
+<div class="stats"><div><b>${at.length}</b><span>Tests</span></div><div><b>${rd(best)}%</b><span>Best</span></div><div><b>${rd(avg(P))}%</b><span>Average</span></div><div><b>${rd(lt)}%</b><span>Latest</span></div></div>
+<div class="card"><b>Improvement</b><p>${imp}</p></div>
+<div class="card"><b>Target</b>${ro?`<p>${tg}%</p>`:`<p>Goal score: <input id="tg" type="number" min="1" max="100" value="${tg}" style="width:80px"> % <button onclick="setTarget()">Save</button></p>`}
+<div class="bar"><i style="width:${Math.min(100,rec/tg*100)}%"></i></div><p class="mu">${at.length?(gap?`Recent average ${rd(rec)}%. ${gap}% to reach the target.`:'Target reached.'):'No tests yet.'}</p></div>
+<div class="card"><b>Score trend</b>${chart(at,tg)}</div>
+<div class="card"><b>Section accuracy</b>${rows.length?rows.map(r=>`<p style="margin:8px 0 2px">${r[0]} <span class="mu">${rd(r[1])}% of ${r[2]} questions</span></p><div class="bar"><i style="width:${r[1]}%"></i></div>`).join('')+`<p class="mu">Weakest: ${rows[0][0]}</p>`:'<p class="mu">No data yet.</p>'}</div>
+${ro?`<button onclick="ask('del',()=>tdel('${cur}'))">${cf==='del'?'Tap again to delete this student':'Delete student'}</button>`:
+`<div class="card"><button class="p" onclick="st='setup';draw()">Start a new test</button>
+<div class="row"><button onclick="weak()">Practice weak areas</button><button onclick="retry()" ${mk.length?'':'disabled'}>Retry my mistakes (${mk.length})</button></div></div>`}
+<button onclick="st='hist';draw()">Test history (${at.length})</button>
+${ro?'':`<button onclick="showBk=!showBk;bk=JSON.stringify({v:2,u:cur,d:DB.users[cur]});draw()">Backup / restore</button>`}
+${showBk&&!ro?`<div class="card"><p class="mu">Copy this text and keep it safe. Paste it on another device to restore your results.</p><textarea id="bt" readonly onclick="this.select()">${esc(bk)}</textarea><p>Restore from backup:</p><textarea id="rt" placeholder="Paste backup text here"></textarea><button onclick="restore()">Restore</button><p class="er">${esc(msg)}</p></div>`:''}`}
+function restore(){try{const o=JSON.parse(document.getElementById('rt').value);if(!o||!o.d||!Array.isArray(o.d.attempts))throw 0;
+const u=DB.users[cur],have=new Set(u.attempts.map(a=>a.t));let n=0;o.d.attempts.forEach(a=>{if(!have.has(a.t)&&a.qa&&a.by){u.attempts.push(a);DB.outbox.push({id:cur,name:u.name,cls:u.cls||'',attempt:a});n++}});u.attempts.sort((a,b)=>a.t-b.t);save();flush();msg=n+' test(s) restored.'}catch(e){msg='That backup text is not valid.'}draw()}
+function weak(){const g=secAgg(DB.users[cur].attempts),w=SECS.filter(s=>g[s]&&g[s][1]>=5).sort((a,b)=>g[a][0]/g[a][1]-g[b][0]/g[b][1]).slice(0,2);
+sel=w.length?new Set(w):new Set(SECS);mode='practice';N=25;go()}
+function retry(){mode='practice';go(mistakes(DB.users[cur]))}
+function setup(){A.innerHTML=`<div class="top"><h1>New test</h1><button onclick="st='dash';draw()">Back</button></div>
+<div class="card"><b>Sections</b><div class="chips">${SECS.map(s=>`<button class="${sel.has(s)?'on':''}" onclick="sel.has('${s}')?sel.delete('${s}'):sel.add('${s}');draw()">${s} (${cnt(s)})</button>`).join('')}</div>
+<p><b>Questions</b><br><select onchange="N=+this.value">${[25,50,100].map(v=>`<option value="${v}" ${N===v?'selected':''}>${v}</option>`).join('')}</select></p>
+<p><b>Mode</b></p><div class="chips"><button class="${mode==='test'?'on':''}" onclick="mode='test';draw()">Timed mock (1 min per question)</button><button class="${mode==='practice'?'on':''}" onclick="mode='practice';draw()">Practice (instant answers)</button></div>
+<p class="mu">Marking: +5 correct, −1 wrong. Every attempt is saved to your profile${SYNC?' and sent to your teacher':''}.</p><button class="p" onclick="go()" ${sel.size?'':'disabled'}>Start</button></div>`}
+let fl=[];const seenOf=u=>new Set(u.attempts.flatMap(a=>a.qa.map(x=>x[0])));
+function daily(){sel=new Set(SECS);N=50;mode='test';go()}
+function ring(p){const c=326.7;return `<svg viewBox="0 0 120 120" width="110" role="img" aria-label="Score ${rd(p)} percent"><circle cx="60" cy="60" r="52" fill="none" stroke-width="10" style="stroke:var(--bd)"/><circle cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 60 60)" style="stroke:var(--ac)"/><text x="60" y="68" text-anchor="middle" font-size="24" font-weight="700" style="fill:var(--tx)">${rd(p)}%</text></svg>`}
+const grade=p=>p>=80?'Excellent work':p>=60?'Good progress':p>=40?'Keep practising':'Needs more practice';
+function mix(pool,n,sd){sd=sd||new Set();const by={};pool.forEach(q=>(by[q.s]=by[q.s]||[]).push(q));const ks=sh(Object.keys(by)).map(k=>{const a=sh(by[k]);a.sort((x,y)=>(sd.has(y.id)?1:0)-(sd.has(x.id)?1:0));return a});const out=[];let j=0;while(out.length<n&&ks.some(a=>a.length)){const a=ks[j++%ks.length];if(a.length)out.push(a.pop())}return sh(out)}
+function go(ids){const pool=ids?ids.map(x=>ALL[x]):BANK.filter(q=>sel.has(q.s));
+qs=(ids?sh(pool).slice(0,200):mix(pool,N,seenOf(DB.users[me]))).map(q=>{const o=sh([q.c,...q.w]);return{...q,o,k:o.indexOf(q.c)}});
+ans=Array(qs.length).fill(null);fl=Array(qs.length).fill(false);i=0;secs=0;limit=qs.length*60;st='quiz';cf=null;clearInterval(tm);
+tm=setInterval(()=>{secs++;if(mode==='test'&&secs>=limit)return fin();const e=document.getElementById('tm');if(e)e.textContent=fmt(mode==='test'?limit-secs:secs)},1000);draw()}
+function pick(k){if(mode==='practice'&&ans[i]!==null)return;ans[i]=k;draw()}
+function jump(n){i=n;cf=null;draw()}
+function fin(){if(st!=='quiz')return;clearInterval(tm);const by={};let c=0,w=0;
+qs.forEach((q,k)=>{const b=by[q.s]=by[q.s]||[0,0];b[1]++;if(ans[k]===null)return;if(ans[k]===q.k){c++;b[0]++}else w++});
+const a={t:Date.now(),mode,n:qs.length,c,w,sk:qs.length-c-w,secs,score:c*5-w,max:qs.length*5,by,qa:qs.map((q,k)=>[q.id,ans[k]===null?null:q.o[ans[k]]])};
+const u=DB.users[me];u.attempts.push(a);DB.outbox.push({id:me,name:u.name,cls:u.cls||'',attempt:a});save();flush();last=a;wrongOnly=false;st='res';draw()}
+function quiz(){const q=qs[i],lock=mode==='practice'&&ans[i]!==null;
+A.innerHTML=`<div class="top"><h1>Q ${i+1} of ${qs.length}</h1><b id="tm">${fmt(mode==='test'?limit-secs:secs)}</b></div><div class="bar"><i style="width:${(i+1)/qs.length*100}%"></i></div>
+${qs.length<=60?`<div class="nav">${qs.map((_,n)=>`<button class="${ans[n]!==null?'done':''} ${n===i?'cur':''} ${fl[n]?'flag':''}" onclick="jump(${n})">${n+1}</button>`).join('')}</div>`:''}
+<div class="card"><span class="tag">${q.s}</span><p>${q.q}</p>${q.o.map((o,k)=>`<button class="opt ${lock?(k===q.k?'ok':ans[i]===k?'no':''):(ans[i]===k?'sel':'')}" onclick="pick(${k})">${String.fromCharCode(65+k)}. ${o}</button>`).join('')}${lock&&q.e?`<div class="ex">${q.e}</div>`:''}
+<div class="row"><span><button onclick="if(mode==='test'){ans[i]=null;draw()}">Clear</button> <button onclick="fl[i]=!fl[i];draw()">${fl[i]?'⚑ Marked':'⚐ Mark'}</button></span><span>${i>0?`<button onclick="jump(${i-1})">Back</button> `:''}${i<qs.length-1?`<button class="p" onclick="jump(${i+1})">Next</button>`:`<button class="p" onclick="fin()">Finish</button>`}</span></div></div>
+<button onclick="ask('end',fin)">${cf==='end'?'Tap again to end and save':'End test'}</button>`}
+function review(a){return a.qa.map(([id,ch],n)=>{const q=ALL[id];if(!q||wrongOnly&&ch===q.c)return'';
+return `<div class="card"><span class="tag">${q.s}</span><p>${n+1}. ${esc(q.q)}</p>${[q.c,...q.w].sort().map(o=>`<div class="ro ${o===q.c?'ok':o===ch?'no':''}">${esc(o)}${o===q.c?' ✓':o===ch?' ✗':''}</div>`).join('')}${ch===null?'<p class="mu">Skipped</p>':''}${q.e?`<div class="ex">${esc(q.e)}</div>`:''}</div>`}).join('')}
+function summary(a,back){return `<div class="card"><div class="rw">${ring(pc(a))}<div><div class="big">${a.score} / ${a.max}</div><div class="mu">${grade(pc(a))}</div></div></div><p>${rd(pc(a))}% · ${a.c} correct · ${a.w} wrong · ${a.sk} skipped · ${fmt(a.secs)}</p>${Object.entries(a.by).map(([s,b])=>`<div class="sb"><span>${s}</span><b>${b[0]}/${b[1]}</b></div><div class="bar"><i style="width:${b[1]?b[0]/b[1]*100:0}%"></i></div>`).join('')}
+<div class="row"><button class="p" onclick="${back}">Back</button><button onclick="wrongOnly=!wrongOnly;draw()">${wrongOnly?'Show all':'Show wrong/skipped only'}</button></div></div>`}
+function hist(){const at=UX().attempts.slice().reverse();
+A.innerHTML=`<div class="top"><h1>History</h1><button onclick="st='dash';draw()">Back</button></div>${at.length?`<table class="tb"><tr><th>Date</th><th>Score</th><th>%</th><th>Qs</th><th></th></tr>${at.map(a=>`<tr><td>${dt(a.t)}</td><td>${a.score}/${a.max}</td><td>${rd(pc(a))}%</td><td>${a.n}</td><td><button onclick="last=UX().attempts.find(x=>x.t===${a.t});wrongOnly=false;st='det';draw()">View</button></td></tr>`).join('')}</table>`:'<p class="mu">No tests yet.</p>'}`}
+/* ---------- teacher ---------- */
+function parse(j){const us={};j.rows.forEach(x=>{const u=us[x.id]=us[x.id]||{name:x.name,cls:'',target:70,attempts:[]};u.name=x.name;if(x.cls)u.cls=x.cls;
+u.attempts.push({t:x.t,mode:x.mode,n:x.n,c:x.c,w:x.w,sk:x.sk,secs:x.secs,score:x.score,max:x.max,by:(x.data||{}).by||{},qa:(x.data||{}).qa||[]})});
+Object.values(us).forEach(u=>u.attempts.sort((p,q)=>p.t-q.t));return{users:us}}
+async function tget(k){const r=await fetch(SYNC_URL+'?key='+encodeURIComponent(k)),j=await r.json();if(!j.ok)throw 0;TD=parse(j);tkey=k;tAt=Date.now()}
+async function tload(){const k=$('tk');if(!k)return;msg='Loading…';draw();try{await tget(k);msg='';st='teacher'}catch(e){msg='Could not load. Check the teacher key and your internet.';st='tgate'}draw()}
+async function tload2(){try{await tget(tkey)}catch(e){}draw()}
+async function tdel(id){try{await post({action:'delete',key:tkey,id});await tget(tkey)}catch(e){}ro=false;cur=null;st='teacher';draw()}
+function tlist(){return Object.entries(TD.users).filter(([id,u])=>!cl2||(u.cls||'')===cl2).map(([id,u])=>{const P=u.attempts.map(pc),k=Math.min(3,Math.floor(P.length/2));
+return{id,u,n:u.name,c:u.cls||'',t:P.length,b:P.length?Math.max(...P):0,a:avg(P),l:P.length?P[P.length-1]:0,d:P.length>=2?avg(P.slice(-k))-avg(P.slice(0,k)):null,la:P.length?u.attempts[u.attempts.length-1].t:0}})}
+function stbl(){const rows=tlist().filter(x=>x.n.toLowerCase().includes(qf.toLowerCase())).sort((x,y)=>y.a-x.a);
+return rows.length?`<table class="tb"><tr><th>Student</th><th>Tests</th><th>Avg</th><th>Latest</th><th>Change</th></tr>${rows.map(x=>`<tr><td><button onclick="cur='${x.id}';ro=true;st='dash';draw()">${esc(x.n)}</button>${x.c?`<br><span class="mu">${esc(x.c)}</span>`:''}</td><td>${x.t}</td><td>${rd(x.a)}%</td><td>${rd(x.l)}%</td><td class="${x.d===null?'':x.d>=0?'up':'dn'}">${x.d===null?'–':(x.d>=0?'+':'')+rd(x.d)+'%'}</td></tr>`).join('')}</table>`:'<p class="mu">No students match.</p>'}
+function tcsv(){const L=[['Student','Class','Date','Mode','Questions','Correct','Wrong','Skipped','Score','Max','Percent','Minutes']];
+Object.values(TD.users).forEach(u=>u.attempts.forEach(a=>L.push([u.name,u.cls||'',new Date(a.t).toISOString().slice(0,16).replace('T',' '),a.mode,a.n,a.c,a.w,a.sk,a.score,a.max,rd(pc(a)),rd(a.secs/60)])));
+const s=L.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),b=new Blob(['\ufeff'+s],{type:'text/csv'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='cuet-results.csv';l.click()}
+function teacher(){const us=tlist(),all=Object.values(TD.users),classes=[...new Set(all.map(u=>u.cls||'').filter(Boolean))].sort(),now=Date.now();
+const tests=us.reduce((s,x)=>s+x.t,0),act=us.filter(x=>now-x.la<7*864e5).length,ca=avg(us.filter(x=>x.t).map(x=>x.a));
+const att=us.filter(x=>x.t&&(x.a<40||(x.d!==null&&x.d<-5)||now-x.la>7*864e5)).map(x=>({x,why:[x.a<40?'low average':'',x.d!==null&&x.d<-5?'declining':'',now-x.la>7*864e5?'inactive 7+ days':''].filter(Boolean).join(', ')}));
+const top=us.filter(x=>x.t).sort((p,q)=>q.a-p.a).slice(0,3);
+const g=secAgg(us.flatMap(x=>x.u.attempts)),sr=SECS.filter(s=>g[s]).map(s=>[s,g[s][0]/g[s][1]*100]).sort((p,q)=>p[1]-q[1]);
+A.innerHTML=`<div class="top"><h1>Teacher dashboard</h1><button onclick="tkey='';TD={users:{}};st='login';draw()">Exit</button></div>
+<p class="mu">Updated ${new Date(tAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</p>
+<div class="row" style="justify-content:flex-start"><button onclick="tload2()">Refresh</button><button onclick="tcsv()">Download CSV</button></div>
+${classes.length?`<div class="chips"><button class="${cl2===''?'on':''}" onclick="cl2='';draw()">All classes</button>${classes.map(c=>`<button class="${cl2===c?'on':''}" onclick="cl2='${esc(c)}';draw()">${esc(c)}</button>`).join('')}</div>`:''}
+<div class="chips"><button class="${tt==='ov'?'on':''}" onclick="tt='ov';draw()">Overview</button><button class="${tt==='stu'?'on':''}" onclick="tt='stu';draw()">Students (${us.length})</button></div>
+${tt==='ov'?`<div class="stats"><div><b>${us.length}</b><span>Students</span></div><div><b>${tests}</b><span>Tests</span></div><div><b>${rd(ca)}%</b><span>Class avg</span></div><div><b>${act}</b><span>Active 7d</span></div></div>
+<div class="card"><b>Needs attention</b>${att.length?att.map(o=>`<p style="margin:8px 0"><button onclick="cur='${o.x.id}';ro=true;st='dash';draw()">${esc(o.x.n)}</button> <span class="mu">${o.why}</span></p>`).join(''):'<p class="mu">No concerns right now.</p>'}</div>
+<div class="card"><b>Top performers</b>${top.length?top.map((x,k)=>`<p style="margin:8px 0">${k+1}. ${esc(x.n)} <span class="mu">avg ${rd(x.a)}% in ${x.t} test(s)</span></p>`).join(''):'<p class="mu">No data yet.</p>'}</div>
+<div class="card"><b>Class accuracy by section</b>${sr.length?sr.map(r=>`<p style="margin:8px 0 2px">${r[0]} <span class="mu">${rd(r[1])}%</span></p><div class="bar"><i style="width:${r[1]}%"></i></div>`).join('')+`<p class="mu">Weakest section: ${sr[0][0]}</p>`:'<p class="mu">No data yet.</p>'}</div>`
+:`<input id="sq" placeholder="Search student name" value="${esc(qf)}" oninput="qf=this.value;document.getElementById('tb').innerHTML=stbl()"><div class="card" id="tb">${stbl()}</div>`}`}
+function draw(){
+if(document.querySelector){const hd=document.querySelector('.top0 small');if(hd)hd.textContent=(me&&DB.users[me])?DB.users[me].name:(ro?'Teacher view':'General Test')}
+if(st==='login'){const names=Object.entries(DB.users).sort((x,y)=>x[1].name.localeCompare(y[1].name));
+A.innerHTML=`<div class="hero"><div class="hl">🎓</div><h1>CUET General Test Practice</h1><div class="pills"><span>${BANK.length}+ questions</span><span>7 sections</span><span>Track your progress</span></div></div><p class="mu">No password needed. Tap your name or type it to begin. Your marks are saved automatically${SYNC?' and shared with your teacher':''}.</p>
+${names.length?`<div class="card"><b>Tap your name</b><div class="chips">${names.map(([id,u])=>`<button onclick="enter('${id}')">${esc(u.name)}</button>`).join('')}</div></div>`:''}
+<div class="card"><label>${names.length?'New here? Type your full name':'Your full name'}</label><input id="nm" autocomplete="name"><label>Class / batch (optional, e.g. H1)</label><input id="cl" onkeydown="if(event.key==='Enter')start()"><p class="er">${esc(msg)}</p><button class="p" onclick="start()">Start</button></div>
+<button onclick="st='tgate';msg='';draw()">Teacher login</button>${mem?'<p class="mu">Storage is blocked here, so results will be lost when you close the page.</p>':''}`;return}
+if(st==='tgate'){A.innerHTML=`<div class="top"><h1>Teacher login</h1><button onclick="st='login';msg='';draw()">Back</button></div><div class="card">${SYNC?`<label>Teacher key</label><input id="tk" type="password" onkeydown="if(event.key==='Enter')tload()"><p class="er">${esc(msg)}</p><button class="p" onclick="tload()">Open dashboard</button>`:'<p>Teacher monitoring is not connected yet. The host needs to finish the setup guide and paste the web app link into this app.</p>'}</div>`;return}
+if(st==='teacher')return teacher();
+if(st==='dash')return dash();
+if(st==='setup')return setup();
+if(st==='quiz')return quiz();
+if(st==='hist')return hist();
+if(st==='res'){const p=DB.outbox.length;A.innerHTML=`<h1>Result saved</h1>${SYNC?`<p class="mu">${p?'Waiting to send to your teacher. It will retry automatically when you are online.':'✓ Sent to your teacher.'}</p>`:''}${summary(last,"st='dash';draw()")}${review(last)}`;window.scrollTo(0,0);return}
+if(st==='det'){A.innerHTML=`<div class="top"><h1>${dt(last.t)}</h1><button onclick="st='hist';draw()">Back</button></div>${summary(last,"st='hist';draw()")}${review(last)}`;window.scrollTo(0,0)}}
+draw();flush();
+</script>
+</body>
+</html>
